@@ -1,0 +1,20 @@
+{"slug":"sample-slow-blink","title":"猫がゆっくりまばたきする本当の意味😽 #shorts","strip":"知ると泣ける猫のサイン",
+"description":"猫がじーっと見つめて、ゆっくりまばたき。それ、実は「信頼しているよ」のサインと言われています。あなたの猫さんは、してくれますか？コメントで教えてね🐾",
+"hashtags":["#猫","#猫のいる暮らし","#猫あるある","#ねこ","#shorts"],"bgm":"gentle",
+"scenes":[
+{"bg":"living_day","cats":[{"id":"chai","coat":"chatora","pose":"sit","expr":"jito","voice":"cat"}],"lines":[
+ {"text":"猫に*じーっと*見られてる…","camera":"close","focus":"chai","sfx":"dun","fx":"dots"},
+ {"text":"これ、*怒ってる*と思った？","camera":"punch","fx":"question","set":{"chai":{"expr":"surprised"}}}]},
+{"bg":"pop_pink","camera":"zoom_out","cats":[{"id":"chai","coat":"chatora","pose":"loaf","expr":"normal","enter":"up","voice":"cat"}],"lines":[
+ {"text":"実は逆。注目してほしいのは*まばたき*","sfx":"pop"},
+ {"text":"ゆーっくり目を閉じたら…","set":{"chai":{"expr":"sleepy"}}},
+ {"text":"「*信頼してるよ*」のサインと言われてるんです","sfx":"chime","fx":"heart","set":{"chai":{"expr":"happy","action":"sway"}}}]},
+{"bg":"garden","cats":[{"id":"kuro","coat":"kuro","pose":"sit","expr":"angry","x":300,"scale":0.85,"voice":"cat2"},{"id":"mike","coat":"mike","pose":"sit","expr":"angry","x":790,"scale":0.85,"flip":true,"voice":"cat"}],"lines":[
+ {"text":"猫同士では、じっと見つめ合うのは*ケンカの合図*","sfx":"thud","camera":"shake","fx":[{"type":"angry","on":"kuro"},{"type":"angry","on":"mike"}]},
+ {"text":"だから目を閉じるのは、「敵じゃないよ」ってこと","set":{"kuro":{"expr":"sleep"},"mike":{"expr":"happy"}},"fx":[{"type":"heart","on":"mike"}]}]},
+{"bg":"living_night","cats":[{"id":"chai","coat":"chatora","pose":"loaf","expr":"sleepy","voice":"cat"}],"props":[{"type":"pethand","x":640,"y":1050,"anim":"pet","at_line":1}],"lines":[
+ {"text":"見つめられたら、*ゆっくりまばたき*を返してみて"},
+ {"who":"chai","text":"わかってるニャ〜","sfx":"purr","fx":"purr","set":{"chai":{"expr":"happy"}}}]},
+{"bg":"pop_yellow","cats":[{"id":"chai","coat":"chatora","pose":"wave","expr":"smile","enter":"pop","voice":"cat"}],"lines":[
+ {"text":"あなたの猫は、*まばたき*してくれる？","sfx":"mew","fx":"sparkle"},
+ {"who":"chai","text":"コメントで教えてニャ！","set":{"chai":{"expr":"wink"}}}]}]}

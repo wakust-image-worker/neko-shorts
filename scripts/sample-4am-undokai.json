@@ -1,0 +1,261 @@
+{
+ "slug": "sample-4am-undokai",
+ "title": "朝4時、猫の運動会が始まる理由🐈💨 #shorts",
+ "strip": "猫あるある劇場",
+ "description": "朝4時にドタバタ…飼い主さんなら一度は経験ありますよね。猫は明け方と夕方に活発になる動物なんです。あなたの家の運動会は何時スタート？🐾",
+ "hashtags": [
+  "#猫",
+  "#猫あるある",
+  "#猫の運動会",
+  "#ねこ",
+  "#shorts"
+ ],
+ "bgm": "chase",
+ "scenes": [
+  {
+   "bg": "bedroom",
+   "cats": [
+    {
+     "id": "hachi",
+     "coat": "hachiware",
+     "pose": "sleep",
+     "expr": "sleep",
+     "x": 520,
+     "y": 1390,
+     "scale": 1.15,
+     "voice": "cat"
+    }
+   ],
+   "props": [
+    {
+     "type": "clock",
+     "x": 900,
+     "y": 1180,
+     "text": "3:59",
+     "scale": 0.8,
+     "layer": "back",
+     "until_line": 1
+    },
+    {
+     "type": "clock",
+     "x": 900,
+     "y": 1180,
+     "text": "4:00",
+     "scale": 0.8,
+     "layer": "back",
+     "at_line": 1,
+     "anim": "shake"
+    }
+   ],
+   "lines": [
+    {
+     "text": "朝*3時59分*。静かな寝室",
+     "fx": "zzz"
+    },
+    {
+     "text": "そして、*4時*",
+     "sfx": "dun",
+     "camera": "punch",
+     "set": {
+      "hachi": {
+       "pose": "sit",
+       "expr": "sparkle",
+       "scale": 1.25
+      }
+     },
+     "fx": "exclaim"
+    },
+    {
+     "who": "hachi",
+     "text": "運動会、開幕ニャ！！",
+     "sfx": "boing",
+     "set": {
+      "hachi": {
+       "pose": "stand",
+       "expr": "smile",
+       "action": "bounce",
+       "scale": 1.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "living_night",
+   "camera": "still",
+   "cats": [
+    {
+     "id": "hachi",
+     "coat": "hachiware",
+     "pose": "run",
+     "expr": "sparkle",
+     "x": -260,
+     "scale": 1.0,
+     "voice": "cat"
+    }
+   ],
+   "props": [
+    {
+     "type": "cup",
+     "x": 900,
+     "y": 1400,
+     "anim": "fall",
+     "anim_line": 1
+    }
+   ],
+   "lines": [
+    {
+     "text": "廊下を*全力ダッシュ*！",
+     "sfx": "whoosh",
+     "set": {
+      "hachi": {
+       "x": 760,
+       "move": 1.2
+      }
+     },
+     "fx": "dust"
+    },
+    {
+     "text": "コップは*犠牲*になりました",
+     "sfx": "crash",
+     "camera": "shake",
+     "set": {
+      "hachi": {
+       "pose": "sit",
+       "expr": "surprised",
+       "x": 420
+      }
+     }
+    },
+    {
+     "who": "hachi",
+     "text": "…見てないニャ",
+     "set": {
+      "hachi": {
+       "expr": "jito"
+      }
+     },
+     "sfx": "mew",
+     "fx": "sweat"
+    }
+   ]
+  },
+  {
+   "bg": "pop_blue",
+   "camera": "zoom_out",
+   "cats": [
+    {
+     "id": "hachi",
+     "coat": "hachiware",
+     "pose": "stretch",
+     "expr": "smug",
+     "x": 500,
+     "scale": 1.15,
+     "enter": "left",
+     "voice": "cat"
+    }
+   ],
+   "lines": [
+    {
+     "text": "実は猫は、*明け方と夕方*に元気になる動物",
+     "sfx": "chime"
+    },
+    {
+     "text": "獲物が動く時間に合わせて、体のスイッチが入るんです",
+     "set": {
+      "hachi": {
+       "pose": "jump",
+       "expr": "sparkle"
+      }
+     },
+     "fx": "sparkle"
+    }
+   ]
+  },
+  {
+   "bg": "living_night",
+   "cats": [
+    {
+     "id": "hachi",
+     "coat": "hachiware",
+     "pose": "sit",
+     "expr": "sparkle",
+     "x": 400,
+     "scale": 1.1,
+     "voice": "cat"
+    }
+   ],
+   "props": [
+    {
+     "type": "mouse",
+     "x": 860,
+     "y": 1410,
+     "anim": "bounce",
+     "until_line": 1
+    },
+    {
+     "type": "bowl",
+     "x": 820,
+     "y": 1420,
+     "at_line": 1
+    }
+   ],
+   "lines": [
+    {
+     "text": "対策は、寝る前に*思いっきり遊んで*",
+     "camera": "close",
+     "focus": "hachi",
+     "set": {
+      "hachi": {
+       "action": "bounce"
+      }
+     }
+    },
+    {
+     "text": "そのあと*ごはん*をあげること",
+     "set": {
+      "hachi": {
+       "expr": "hungry",
+       "action": "none"
+      }
+     },
+     "sfx": "pop",
+     "camera": "wide"
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "cats": [
+    {
+     "id": "hachi",
+     "coat": "hachiware",
+     "pose": "belly",
+     "expr": "happy",
+     "x": 560,
+     "y": 1400,
+     "scale": 1.1,
+     "voice": "cat"
+    }
+   ],
+   "lines": [
+    {
+     "text": "これで朝までぐっすり…"
+    },
+    {
+     "who": "hachi",
+     "text": "5時の部もあるニャ",
+     "sfx": "meow",
+     "camera": "punch",
+     "set": {
+      "hachi": {
+       "pose": "sit",
+       "expr": "smug",
+       "scale": 1.3
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

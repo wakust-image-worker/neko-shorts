@@ -1,0 +1,243 @@
+{
+ "slug": "sample-box-ranking",
+ "title": "猫が本気で好きな場所TOP3📦 1位が切ない #shorts",
+ "strip": "猫が好きな場所 TOP3",
+ "description": "高いベッドを買ったのに、入るのは段ボール。そんな猫さんの好きな場所をランキングにしました。あなたの猫さんの1位はどこ？🐾",
+ "hashtags": [
+  "#猫",
+  "#猫あるある",
+  "#猫好きさんと繋がりたい",
+  "#ねこ",
+  "#shorts"
+ ],
+ "bgm": "cheerful",
+ "scenes": [
+  {
+   "bg": "pop_yellow",
+   "cats": [
+    {
+     "id": "mike",
+     "coat": "mike",
+     "pose": "stand",
+     "expr": "smile",
+     "enter": "up",
+     "scale": 1.15,
+     "voice": "cat"
+    },
+    {
+     "id": "saba",
+     "coat": "sabatora",
+     "pose": "sit",
+     "expr": "sparkle",
+     "x": 220,
+     "y": 1480,
+     "scale": 0.6,
+     "enter": "left"
+    },
+    {
+     "id": "sham",
+     "coat": "siamese",
+     "pose": "loaf",
+     "expr": "smug",
+     "x": 880,
+     "y": 1480,
+     "scale": 0.6,
+     "enter": "right"
+    }
+   ],
+   "lines": [
+    {
+     "text": "猫が*本気で好きな場所*、1位が切ない…",
+     "sfx": "drumroll",
+     "fx": "confetti",
+     "camera": "punch"
+    }
+   ]
+  },
+  {
+   "bg": "living_day",
+   "cats": [
+    {
+     "id": "saba",
+     "coat": "sabatora",
+     "pose": "loaf",
+     "expr": "smug",
+     "x": 468,
+     "y": 965,
+     "scale": 0.8,
+     "voice": "cat"
+    }
+   ],
+   "props": [
+    {
+     "type": "tower",
+     "x": 540,
+     "y": 1420,
+     "layer": "back",
+     "scale": 0.85
+    },
+    {
+     "type": "sign",
+     "x": 800,
+     "y": 1480,
+     "text": "3位",
+     "anim": "pop"
+    }
+   ],
+   "camera": "pan_l",
+   "lines": [
+    {
+     "text": "3位、*高いところ*",
+     "sfx": "pop"
+    },
+    {
+     "text": "まわりを見渡せて、安心するんです"
+    },
+    {
+     "who": "saba",
+     "text": "くるしゅうないニャ",
+     "sfx": "mew"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "cats": [
+    {
+     "id": "kuro",
+     "coat": "kuro",
+     "pose": "box",
+     "expr": "normal",
+     "x": 470,
+     "scale": 1.25,
+     "enter": "down",
+     "voice": "cat2"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "x": 870,
+     "y": 1500,
+     "text": "2位",
+     "anim": "pop"
+    }
+   ],
+   "lines": [
+    {
+     "text": "2位、*段ボール箱*",
+     "sfx": "thud",
+     "fx": "dust",
+     "camera": "shake"
+    },
+    {
+     "text": "せまくて囲まれた場所は、隠れ家みたいで落ち着くそう",
+     "set": {
+      "kuro": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "kuro",
+     "text": "中身はいらないの。箱がいいの",
+     "sfx": "meow",
+     "set": {
+      "kuro": {
+       "expr": "smug"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "kotatsu",
+   "camera": "zoom_out",
+   "cats": [
+    {
+     "id": "mike",
+     "coat": "mike",
+     "pose": "peek",
+     "expr": "sparkle",
+     "x": 440,
+     "y": 1215,
+     "scale": 1.0,
+     "voice": "cat"
+    }
+   ],
+   "props": [
+    {
+     "type": "kotatsu",
+     "x": 540,
+     "y": 1440
+    },
+    {
+     "type": "sign",
+     "x": 850,
+     "y": 1640,
+     "text": "1位",
+     "anim": "pop"
+    }
+   ],
+   "lines": [
+    {
+     "text": "そして1位は…",
+     "sfx": "drumroll"
+    },
+    {
+     "text": "さっきまで*飼い主が座っていた場所*",
+     "sfx": "chime",
+     "camera": "punch",
+     "fx": "heart",
+     "set": {
+      "mike": {
+       "expr": "love"
+      }
+     }
+    },
+    {
+     "text": "あなたの*ぬくもりとにおい*が、いちばん安心するんです",
+     "set": {
+      "mike": {
+       "expr": "happy"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "living_day",
+   "cats": [
+    {
+     "id": "mike",
+     "coat": "mike",
+     "pose": "knead",
+     "expr": "happy",
+     "scale": 1.25,
+     "voice": "cat"
+    }
+   ],
+   "props": [
+    {
+     "type": "cushion",
+     "x": 540,
+     "y": 1425,
+     "scale": 1.35,
+     "layer": "back"
+    }
+   ],
+   "lines": [
+    {
+     "text": "トイレから戻ったら席がない。それは*愛*です",
+     "fx": "note"
+    },
+    {
+     "who": "mike",
+     "text": "もうここはワタシの席ニャ",
+     "sfx": "purr",
+     "fx": "purr"
+    }
+   ]
+  }
+ ]
+}
