@@ -1,0 +1,19 @@
+{"slug":"20261225-mike-quiz","title":"三毛猫クイズ！ほとんどの子に共通するヒミツは？🐱 #shorts","strip":"3秒ねこクイズ",
+"description":"三毛猫には、毛の色にまつわる不思議なヒミツがあります。あなたは答えられましたか？三毛猫と暮らしている方、ぜひお名前を教えてください🐾",
+"hashtags":["#猫","#三毛猫","#猫クイズ","#猫好きさんと繋がりたい","#shorts"],"bgm":"mystery",
+"scenes":[
+{"bg":"pop_purple","cats":[{"id":"mike","coat":"mike","pose":"wave","expr":"wink","enter":"pop","scale":1.15,"voice":"cat2"}],"lines":[
+ {"text":"三毛猫の*ほとんど*に共通すること、わかる？","sfx":"pop","fx":"question","camera":"punch"}]},
+{"bg":"pop_blue","camera":"zoom_out","cats":[{"id":"mike","coat":"mike","pose":"sit","expr":"normal","x":540,"y":1330,"scale":0.95,"voice":"cat2"}],"props":[{"type":"sign","x":280,"y":1610,"text":"A 甘えん坊","scale":0.85,"anim":"pop","anim_line":0},{"type":"sign","x":790,"y":1610,"text":"B メス","scale":0.85,"at_line":1,"anim":"pop"}],"lines":[
+ {"text":"A、甘えん坊","sfx":"pop","yomi":"えー、あまえんぼう"},
+ {"text":"B、メス","sfx":"pop","yomi":"びー、めす","set":{"mike":{"look":[0.8,0.5]}}},
+ {"text":"3、2、1…","sfx":"drumroll","yomi":"さん、にい、いち","set":{"mike":{"expr":"smug","action":"sway"}},"pause":0.4}]},
+{"bg":"pop_yellow","cats":[{"id":"mike","coat":"mike","pose":"stand","expr":"happy","enter":"up","scale":1.0,"voice":"cat2"}],"lines":[
+ {"text":"正解は、*メス*！","sfx":"chime","fx":"confetti","camera":"punch","set":{"mike":{"action":"bounce"}}},
+ {"who":"mike","text":"そう、アタシたちは女の子なの","set":{"mike":{"action":"none","expr":"smug"}}}]},
+{"bg":"window_day","camera":"pan_r","cats":[{"id":"cha","coat":"chatora","pose":"loaf","expr":"happy","x":290,"scale":0.8},{"id":"mike","coat":"mike","pose":"sit","expr":"normal","x":780,"scale":0.85,"voice":"cat2"}],"lines":[
+ {"text":"茶色と黒の毛を*両方*持つには、X染色体が2本必要","yomi":"ちゃいろとくろのけを、りょうほうもつには、エックスせんしょくたいが、にほんひつよう"},
+ {"text":"だからオスの三毛猫は、*とっても珍しい*んです","yomi":"だから、おすのみけねこは、とってもめずらしいんです","sfx":"chime","fx":[{"type":"sparkle","on":"mike"}],"set":{"mike":{"expr":"sparkle"},"cha":{"expr":"surprised"}}}]},
+{"bg":"garden","cats":[{"id":"mike","coat":"mike","pose":"walk","expr":"smile","x":300,"scale":1.05,"voice":"cat2"}],"lines":[
+ {"text":"しかも三毛の模様は、*世界に1匹だけ*","set":{"mike":{"x":520,"move":2.5}},"fx":"note","yomi":"しかも、みけのもようは、せかいにいっぴきだけ"},
+ {"who":"mike","text":"もっと見てもいいのよ？","sfx":"meow","fx":"heart","set":{"mike":{"pose":"sit","expr":"wink","x":540,"scale":1.15}}}]}]}

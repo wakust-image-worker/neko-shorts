@@ -1,0 +1,17 @@
+{"slug":"20261225-fumifumi","title":"猫が毛布をふみふみする理由が、愛おしすぎた🥹 #shorts","strip":"しぐさの意味",
+"description":"毛布の上で、真剣な顔でふみふみ。そのしぐさには、小さかったころの記憶が関係していると言われています。あなたの猫さんは、どこでふみふみしますか？🐾",
+"hashtags":["#猫","#ふみふみ","#猫のしぐさ","#猫に癒される","#shorts"],"bgm":"lofi",
+"scenes":[
+{"bg":"window_rain","cats":[{"id":"kiji","coat":"kijitora","pose":"knead","expr":"sleepy","scale":1.25,"voice":"cat"}],"props":[{"type":"cushion","x":540,"y":1425,"scale":1.35,"layer":"back"}],"lines":[
+ {"text":"この*ふみふみ*、ただのクセじゃないんです","camera":"close","focus":"kiji","sfx":"purr"}]},
+{"bg":"pop_pink","camera":"zoom_out","cats":[{"id":"mama","coat":"kijitora","pose":"sleep","expr":"happy","x":600,"scale":1.2},{"id":"ko","coat":"kijitora","pose":"knead","expr":"happy","x":250,"y":1500,"scale":0.55,"enter":"left"}],"lines":[
+ {"text":"子猫のころ、*お母さんのお腹*をふみふみして","sfx":"chime"},
+ {"text":"お乳を飲んでいた。その*名残*と言われています","yomi":"おちちをのんでいた。そのなごりと、いわれています","fx":[{"type":"heart","on":"mama"}]}]},
+{"bg":"living_night","cats":[{"id":"kiji","coat":"kijitora","pose":"knead","expr":"happy","scale":1.25,"voice":"cat"}],"props":[{"type":"cushion","x":540,"y":1425,"scale":1.35,"layer":"back"}],"lines":[
+ {"text":"大人になっても、*安心したとき*に出てくるしぐさ","fx":"note"},
+ {"text":"もし、あなたの*ひざの上*でふみふみしたら…","set":{"kiji":{"expr":"sleepy"}},"camera":"punch"}]},
+{"bg":"window_sunset","cats":[{"id":"kiji","coat":"kijitora","pose":"loaf","expr":"love","scale":1.2,"voice":"cat"}],"props":[{"type":"pethand","x":640,"y":920,"anim":"pet","at_line":1}],"lines":[
+ {"text":"お母さんと同じくらい、*ほっとしている*のかも","sfx":"chime","fx":"heart"},
+ {"who":"kiji","text":"ちょっと爪が出ちゃうのは、許してニャ","set":{"kiji":{"expr":"happy"}},"sfx":"mew"}]},
+{"bg":"bedroom","camera":"zoom_out","cats":[{"id":"kiji","coat":"kijitora","pose":"sleep","expr":"sleep","x":560,"scale":1.15,"voice":"cat"}],"lines":[
+ {"text":"今夜も*いい夢*を。あなたも、猫さんも","fx":"zzz","sfx":"purr"}]}]}

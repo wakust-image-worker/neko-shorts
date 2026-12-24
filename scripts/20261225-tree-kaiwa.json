@@ -1,0 +1,19 @@
+{"slug":"20261225-tree-kaiwa","title":"クリスマスツリー vs 猫🎄 勝ったのは… #shorts","strip":"猫 vs クリスマス",
+"description":"飾りつけたばかりのツリーを、じーっと見つめる猫。この目はもう、やる気です。あなたのおうちのツリーは無事でしたか？🎄🐾",
+"hashtags":["#猫","#クリスマス","#猫あるある","#猫のいる暮らし","#shorts"],"bgm":"cheerful",
+"scenes":[
+{"bg":"christmas","cats":[{"id":"yuki","coat":"shiro","pose":"sit","expr":"sparkle","x":400,"scale":1.1,"voice":"cat"}],"lines":[
+ {"text":"ツリーを見つめる猫。*この目は危険*です","sfx":"dun","camera":"close","focus":"yuki","set":{"yuki":{"look":[1,-0.6]}}},
+ {"who":"yuki","text":"キラキラが、呼んでるニャ","camera":"wide","sfx":"mew","fx":"sparkle"}]},
+{"bg":"christmas","camera":"zoom_out","cats":[{"id":"yuki","coat":"shiro","pose":"loaf","expr":"jito","x":400,"scale":1.15,"voice":"cat"}],"lines":[
+ {"who":"soft","text":"登らないって、*約束*したよね？","fx":"sweat"},
+ {"who":"yuki","text":"登らないニャ。ちょっと触るだけニャ","set":{"yuki":{"expr":"smug"}}}]},
+{"bg":"christmas","camera":"still","cats":[{"id":"yuki","coat":"shiro","pose":"sit","expr":"sparkle","x":300,"scale":1.0,"voice":"cat"}],"props":[{"type":"yarn","x":800,"y":1420,"scale":0.6,"at_line":1,"anim":"drop"},{"type":"yarn","x":560,"y":1500,"scale":0.45,"at_line":1,"anim":"drop"}],"lines":[
+ {"text":"*3秒後*","sfx":"whoosh","set":{"yuki":{"pose":"jump","x":620,"y":1330,"move":0.5}},"pause":0.3},
+ {"text":"飾り、*全滅*","sfx":"crash","camera":"shake","set":{"yuki":{"pose":"sit","expr":"surprised","x":330,"y":1400}},"fx":"exclaim"}]},
+{"bg":"pop_green","cats":[{"id":"yuki","coat":"shiro","pose":"stand","expr":"sparkle","scale":1.0,"enter":"up","voice":"cat"}],"lines":[
+ {"text":"ゆれる物、光る物は、猫の*狩りの本能*をくすぐるんです","sfx":"chime","set":{"yuki":{"action":"sway"}}},
+ {"text":"割れる飾りや細いひもは、*届かない所*にしてあげてね","set":{"yuki":{"pose":"wave","expr":"happy","action":"none","scale":1.1}}}]},
+{"bg":"christmas","cats":[{"id":"yuki","coat":"shiro","pose":"belly","expr":"happy","x":480,"scale":1.05,"voice":"cat"}],"props":[{"type":"gift","x":860,"y":1500,"layer":"front"}],"lines":[
+ {"who":"soft","text":"もう。プレゼント、なしにするよ？"},
+ {"who":"yuki","text":"プレゼントは、ワタシだニャ","sfx":"meow","fx":"heart","camera":"punch","set":{"yuki":{"expr":"wink","pose":"sit","x":440,"scale":1.15}}}]}]}
