@@ -15,6 +15,13 @@ CAMS = ['zoom_in', 'zoom_out', 'pan_l', 'pan_r', 'still']
 CUTS = ['punch', 'shake', 'close', 'wide']
 
 
+def set_lang(s):
+    """台本の lang(ja / en) に合わせて、声・書体・改行を切り替える"""
+    global LANG, FONT
+    LANG = audio.LANG = world.LANG = s.get('lang', 'ja'); FONT = None
+LANG = 'ja'
+
+
 # ---------------- 台本の検査 ----------------
 def validate(s):
     e = []
@@ -24,6 +31,11 @@ def validate(s):
         if not s.get(k): e.append(f'"{k}" がありません')
     if len(s.get('title', '')) > 90: e.append('title は90文字以内')
     if not all(ch.isascii() and (ch.isalnum() or ch in '-_') for ch in s.get('slug', '')): e.append('slug は英数字と - _ だけ')
+    ok(s.get('lang', 'ja'), ['ja', 'en'], 'lang')
+    if s.get('lang') == 'en':
+        import re
+        bad = re.findall(r'[\u3040-\u30ff\u4e00-\u9fff]+', json.dumps(s, ensure_ascii=False))
+        if bad: e.append('英語の台本に日本語が残っています: ' + ' '.join(bad[:5]))
     ok(s.get('bgm', 'cheerful'), list(audio.MOODS), 'bgm')
     for i, sc in enumerate(s.get('scenes', [])):
         w = f'scenes[{i}]'; ok(sc.get('bg', 'pop_yellow'), world.BACKGROUNDS, w + '.bg'); ok(sc.get('camera'), CAMS, w + '.camera')
@@ -45,7 +57,7 @@ def validate(s):
 
 
 def _lst(x): return [] if x is None else x if isinstance(x, list) else [x]
-def plain(s): return s.replace('*', '').replace('\n', '')
+def plain(s): return s.replace('*', '').replace('\n', ' ' if LANG == 'en' else '')
 
 
 # ---------------- 字幕の改行 ----------------
@@ -53,7 +65,8 @@ _P = None
 def rows(text, maxw=11):
     """文節で改行。*強調* は色つき。戻り値: [[(文字,強調)...]...]"""
     global _P
-    if _P is None:
+    en = LANG == 'en'
+    if _P is None and not en:
         import budoux; _P = budoux.load_default_japanese_parser()
     flags = []; on = False; pl = ''
     for ch in text:
@@ -63,8 +76,8 @@ def rows(text, maxw=11):
     units, i = [], 0; out = []
     for block in pl.split('\n'):
         seg = list(zip(block, flags[i:i + len(block)])); i += len(block) + 1; cuts = {0, len(seg)}; q = 0
-        for w in _P.parse(block) if block else []: q += len(w); cuts.add(q)
-        for j in range(1, len(seg)):                 # 強調のとちゅう・カタカナ語のとちゅうでは切らない
+        for w in ([x + ' ' for x in block.split(' ')] if en else _P.parse(block)) if block else []: q += len(w); cuts.add(min(q, len(seg)))
+        for j in range(1, 0 if en else len(seg)):                 # 強調のとちゅう・カタカナ語のとちゅうでは切らない
             if seg[j - 1][1] and seg[j][1]: cuts.discard(j)
             if seg[j][0] in '、。！？!?」』…〜ー)）': cuts.discard(j)
             if seg[j - 1][0] in '「『(（': cuts.discard(j)
@@ -77,7 +90,7 @@ def rows(text, maxw=11):
         for b in range(1, n + 1):
             for a in range(b):
                 r = sum(us[a:b], [])
-                while len(r) > 1 and r[-1][0] in '、。': r = r[:-1]
+                while len(r) > 1 and r[-1][0] in '、。 ': r = r[:-1]
                 if best[a] is None or width(r) > maxw: continue
                 cost = best[a][0] + 60 + (maxw - width(r)) ** 2
                 if best[b] is None or cost < best[b][0]: best[b] = (cost, best[a][1] + [r])
@@ -139,7 +152,7 @@ def mix(s, tl, voice, fxs, out):
 FONT = None
 def font():
     global FONT
-    if FONT is None: FONT = skia.Typeface.MakeFromFile(f'{ROOT}/vendor/caption.ttf')
+    if FONT is None: FONT = skia.Typeface.MakeFromFile(f'{ROOT}/vendor/caption_en.ttf' if LANG == 'en' else f'{ROOT}/vendor/caption.ttf')
     return FONT
 
 
@@ -304,7 +317,7 @@ def _chunk(a):
 
 def render(s, outdir):
     global _TL
-    err = validate(s)
+    set_lang(s); err = validate(s)
     if err: raise SystemExit('台本の間違い:\n- ' + '\n- '.join(err))
     os.makedirs(outdir, exist_ok=True); tl, voice, fxs = plan(s); _TL = tl
     if not 12 <= tl['dur'] <= 58: raise SystemExit(f'長さが {tl["dur"]:.1f}秒 です。12〜58秒(おすすめ25〜45秒)に直してください')
@@ -319,9 +332,13 @@ def render(s, outdir):
                     '-ar', '48000', '-ac', '2', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', mp4], check=True)
     for p in parts + [wav, f'{outdir}/list.txt']: os.remove(p)
     sheet(tl, f'{outdir}/check.jpg')
-    used = sorted({audio.VOICES[l['v']]['credit'] for l in tl['lines']})
-    tags = s.get('hashtags', ['#猫', '#ねこ', '#shorts'])
-    desc = s['description'].strip() + '\n\n' + ' '.join(tags) + '\n\n音声: ' + '、'.join('VOICEVOX:' + u for u in used) + '\nイラスト・動画・音楽: プログラムで自動生成したオリジナルです(制作にAIを使用)'
+    tags = s.get('hashtags', ['#cat', '#cats', '#shorts'] if LANG == 'en' else ['#猫', '#ねこ', '#shorts'])
+    if LANG == 'en':
+        credit = 'Voice: Kokoro TTS (AI)\nArt, animation and music are original and program-generated (made with AI).'
+    else:
+        used = sorted({audio.VOICES[l['v']]['credit'] for l in tl['lines']})
+        credit = '音声: ' + '、'.join('VOICEVOX:' + u for u in used) + '\nイラスト・動画・音楽: プログラムで自動生成したオリジナルです(制作にAIを使用)'
+    desc = s['description'].strip() + '\n\n' + ' '.join(tags) + '\n\n' + credit
     json.dump(dict(slug=s['slug'], title=s['title'], description=desc, hashtags=tags, seconds=round(tl['dur'], 1), file=mp4), open(f'{outdir}/meta.json', 'w'), ensure_ascii=False, indent=1)
     return mp4, tl
 

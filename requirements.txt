@@ -2,3 +2,4 @@ numpy
 scipy
 skia-python
 budoux
+kokoro-onnx

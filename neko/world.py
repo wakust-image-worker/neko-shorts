@@ -4,6 +4,7 @@ from .draw import *
 from .cat import shape, OUT, LW
 
 W, H = 1080, 1920
+LANG = 'ja'
 GROUND = 1400          # 猫の足元の標準位置
 
 
@@ -228,9 +229,9 @@ def fx(c, kind, t, x, y, font):
             a = i * .9 + 3.5; r = 250 + 50 * (i % 2); s = max(0, math.sin(t * 5 + i * 1.7)) * 36
             c.drawPath(star(x + r * math.cos(a), y + r * .75 * math.sin(a), s), fill('#ffffff')); c.drawPath(star(x + r * math.cos(a), y + r * .75 * math.sin(a), s * .75), fill('#ffd23e'))
     elif kind in ('question', 'exclaim'):
-        s = '？' if kind == 'question' else '！'; f = skia.Font(font, 170)
+        s = '？' if kind == 'question' else '！'; en = LANG == 'en'; g = {'？': '?', '！': '!'}[s] if en else s; dx = -40 if en else -85; f = skia.Font(font, 170)
         c.save(); c.translate(x + 190, y - 170); c.rotate(14 + math.sin(t * 6) * 5); c.scale(pop, pop)
-        c.drawString(s, -85, 40, f, line('#ffffff', 34)); c.drawString(s, -85, 40, f, fill('#5a8fe8' if s == '？' else '#f0525f')); c.restore()
+        c.drawString(g, dx, 40, f, line('#ffffff', 34)); c.drawString(g, dx, 40, f, fill('#5a8fe8' if s == '？' else '#f0525f')); c.restore()
     elif kind == 'sweat':
         for i in range(2):
             q = (t * .8 + i * .5) % 1; px, py = x + 190 + i * 34, y - 90 + q * 60
@@ -256,7 +257,7 @@ def fx(c, kind, t, x, y, font):
     elif kind == 'purr':
         f = skia.Font(font, 54)
         for i in range(2):
-            s = 'ゴロゴロ'; k = math.sin(t * 34 + i) * 4; px = x + (-470 if i == 0 else 210); py = y - 40 + i * 110
+            s = 'purrrr' if LANG == 'en' else 'ゴロゴロ'; k = math.sin(t * 34 + i) * 4; px = x + (-470 if i == 0 else 210); py = y - 40 + i * 110
             px = max(40, min(W - 270, px)); c.drawString(s, px + k, py, f, line('#ffffff', 16)); c.drawString(s, px + k, py, f, fill('#f08a4b'))
     elif kind == 'dots':
         for i in range(3):

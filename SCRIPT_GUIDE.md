@@ -55,3 +55,11 @@ prop:  type, x, y, scale, rot, flip, layer(back/front), text(clock,sign用), at_
 ## 仕上げの確認
 1. `python3 make.py check` … 間違いと、カタカナの読みを確認。
 2. `python3 make.py render` … `out/<slug>/check.jpg` を必ず目で見る。字幕と顔の重なり、はみ出し、表情とせりふの食い違いがあれば直して作り直す。
+
+## 英語の台本(現在の標準)
+見本は `scripts/20261226-slow-blink-en.json`。`"lang": "en"` で声(Kokoro)、書体、クレジット、擬音が英語用に変わる。日本語が残っていると検査で止まる。
+- 直訳しない。英語圏の猫好きが普段使う短い話し言葉で書く。1文は12語くらいまで、字幕は3行まで。全体で60〜80語。
+- 諸説ある話は "is often seen as" "is thought to" のように書く。日本だけの話題(こたつ等)は、海外の人にも通じる一言を添える。
+- title は50文字くらい+絵文字1つ+ #shorts。hashtags は #cat #cats #catlovers #shorts などから5個。strip は22文字くらいまで。
+- voice: narrator(落ち着いた女性) soft(やわらかい女性) cat(高めの男の子) cat2(高めの女の子)。`yomi` には読ませたい英語のつづりを書く。
+- 看板(sign)などの text も英語にする。

@@ -1,0 +1,20 @@
+{"slug":"20261226-slow-blink-en","lang":"en","title":"What your cat's slow blink really means 😽 #shorts","strip":"Cat Signals Decoded",
+"description":"Your cat stares at you, then slowly closes their eyes. It's often seen as a sign of trust. Does your cat slow blink at you? Tell me in the comments! 🐾",
+"hashtags":["#cat","#cats","#catfacts","#catlovers","#shorts"],"bgm":"gentle",
+"scenes":[
+{"bg":"living_day","cats":[{"id":"chai","coat":"chatora","pose":"sit","expr":"jito","voice":"cat"}],"lines":[
+ {"text":"Your cat is *staring* at you...","camera":"close","focus":"chai","sfx":"dun","fx":"dots"},
+ {"text":"Are they *mad* at you?","camera":"punch","fx":"question","set":{"chai":{"expr":"surprised"}}}]},
+{"bg":"pop_pink","camera":"zoom_out","cats":[{"id":"chai","coat":"chatora","pose":"loaf","expr":"normal","scale":1.2,"enter":"up","voice":"cat"}],"lines":[
+ {"text":"Actually, it may be the opposite. Watch the *eyes*","sfx":"pop"},
+ {"text":"If they close them *slowly*...","set":{"chai":{"expr":"sleepy"}}},
+ {"text":"it's thought to mean *I trust you*","sfx":"chime","fx":"heart","set":{"chai":{"expr":"happy","action":"sway"}}}]},
+{"bg":"garden","cats":[{"id":"kuro","coat":"kuro","pose":"sit","expr":"angry","x":300,"scale":0.85,"voice":"cat2"},{"id":"mike","coat":"mike","pose":"sit","expr":"angry","x":790,"scale":0.85,"flip":true,"voice":"cat"}],"lines":[
+ {"text":"Between cats, a hard stare can mean *trouble*","sfx":"thud","camera":"shake","fx":[{"type":"angry","on":"kuro"},{"type":"angry","on":"mike"}]},
+ {"text":"So closing their eyes says, *I'm not a threat*","set":{"kuro":{"expr":"sleep"},"mike":{"expr":"happy"}},"fx":[{"type":"heart","on":"mike"}]}]},
+{"bg":"living_night","cats":[{"id":"chai","coat":"chatora","pose":"loaf","expr":"sleepy","scale":1.2,"voice":"cat"}],"props":[{"type":"pethand","x":640,"y":960,"anim":"pet","at_line":1}],"lines":[
+ {"text":"Next time, try a *slow blink* back"},
+ {"who":"chai","text":"Finally, you speak cat!","sfx":"purr","fx":"purr","set":{"chai":{"expr":"happy"}}}]},
+{"bg":"pop_yellow","cats":[{"id":"chai","coat":"chatora","pose":"wave","expr":"smile","scale":1.1,"enter":"pop","voice":"cat"}],"lines":[
+ {"text":"Does *your* cat slow blink at you?","sfx":"mew","fx":"sparkle"},
+ {"who":"chai","text":"Tell me in the comments!","set":{"chai":{"expr":"wink"}}}]}]}

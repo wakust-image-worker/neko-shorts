@@ -12,7 +12,30 @@ VOICES = {
     'cat2': dict(id=6, credit='四国めたん', speed=1.10, pitch=0.0, into=1.25),
     'soft': dict(id=0, credit='四国めたん', speed=1.05, pitch=0.0, into=1.15),
 }
+LANG = 'ja'
+# 英語の声: Kokoro (Apache-2.0)。shift は猫らしく高くする割合
+VOICES_EN = {
+    'narrator': dict(id='af_heart', speed=1.12, shift=1.0),
+    'cat': dict(id='am_puck', speed=1.0, shift=1.22),
+    'cat2': dict(id='af_bella', speed=1.0, shift=1.16),
+    'soft': dict(id='af_sarah', speed=1.08, shift=1.0),
+}
 _S = None
+_K = None
+
+
+def speak_en(text, voice):
+    global _K
+    if _K is None:
+        from kokoro_onnx import Kokoro
+        _K = Kokoro(f'{ROOT}/vendor/kokoro/model.onnx', f'{ROOT}/vendor/kokoro/voices.bin')
+    v = VOICES_EN[voice]
+    x, sr = _K.create(text, voice=v['id'], speed=v['speed'] / v['shift'], lang='en-us')
+    x = resample_poly(x, 200, int(round(100 * v['shift'])))   # 24kHz → 48kHz(shift分だけ高く)
+    loud = np.flatnonzero(np.abs(x) > .01)                     # 前後の無音を詰める
+    if len(loud): x = x[max(0, loud[0] - 1500):loud[-1] + 3500]
+    return x.astype(np.float32) / max(1e-6, np.sqrt(np.mean(x ** 2))) * .13
+
 
 
 def synth():
@@ -35,6 +58,7 @@ def query(text, voice):
 
 
 def speak(text, voice):
+    if LANG == 'en': return speak_en(text, voice)
     wav = synth().synthesis(query(text, voice), VOICES[voice]['id'])
     i = wav.index(b'data') + 8
     x = np.frombuffer(wav[i:], dtype='<i2').astype(np.float32) / 32768
