@@ -1,0 +1,19 @@
+{"slug":"20261226-sleep-quiz-en","lang":"en","title":"How long do cats really sleep? Take a guess 😴 #shorts","strip":"3-Second Cat Quiz",
+"description":"Did you get it right? Tell me the strangest place your cat has ever fallen asleep! 😴🐾",
+"hashtags":["#cat","#cats","#catfacts","#catquiz","#shorts"],"bgm":"mystery",
+"scenes":[
+{"bg":"pop_purple","cats":[{"id":"luna","coat":"siamese","pose":"wave","expr":"wink","scale":1.12,"enter":"pop","voice":"cat2"}],"lines":[
+ {"text":"How many hours a day do most cats *sleep*?","sfx":"pop","fx":"question","camera":"punch"}]},
+{"bg":"pop_green","camera":"zoom_out","cats":[{"id":"luna","coat":"siamese","pose":"sit","expr":"normal","x":540,"y":1330,"scale":0.95,"voice":"cat2"}],"props":[{"type":"sign","x":280,"y":1610,"text":"A  8 hours","scale":0.85,"anim":"pop","anim_line":0},{"type":"sign","x":790,"y":1610,"text":"B  12+ hours","scale":0.85,"at_line":1,"anim":"pop"}],"lines":[
+ {"text":"A, about eight","sfx":"pop","yomi":"Ay, about eight."},
+ {"text":"B, twelve or more","sfx":"pop","yomi":"Bee, twelve or more.","set":{"luna":{"look":[0.8,0.5]}}},
+ {"text":"3... 2... 1...","yomi":"Three, two, one.","sfx":"drumroll","set":{"luna":{"expr":"smug","action":"sway"}},"pause":0.4}]},
+{"bg":"bedroom","cats":[{"id":"luna","coat":"siamese","pose":"sleep","expr":"sleep","scale":1.3,"voice":"cat2"}],"lines":[
+ {"text":"It's B! Often *12 to 16 hours*","yomi":"It's Bee! Often twelve to sixteen hours.","sfx":"chime","camera":"punch","fx":"zzz"},
+ {"who":"luna","text":"Being this cute is *exhausting*"}]},
+{"bg":"garden","cats":[{"id":"luna","coat":"siamese","pose":"walk","expr":"normal","x":260,"scale":0.95,"voice":"cat2"}],"lines":[
+ {"text":"Cats are hunters, and hunting takes *short bursts* of energy","sfx":"whoosh","set":{"luna":{"pose":"run","x":580,"move":2.2}}},
+ {"text":"So they *save it up* by napping","set":{"luna":{"pose":"loaf","expr":"sleepy","x":540,"scale":1.2}}}]},
+{"bg":"window_sunset","cats":[{"id":"luna","coat":"siamese","pose":"loaf","expr":"sleepy","scale":1.25,"voice":"cat2"}],"lines":[
+ {"who":"luna","text":"Quiz over. *Nap time*","sfx":"purr","set":{"luna":{"expr":"yawn"}}},
+ {"text":"Where's the *weirdest* place your cat naps?","fx":"zzz","set":{"luna":{"expr":"sleep"}}}]}]}

@@ -1,0 +1,18 @@
+{"slug":"20261226-bed-vs-box-en","lang":"en","title":"I bought my cat a fancy bed. Big mistake 📦 #shorts","strip":"Human vs Cat",
+"description":"A fancy new bed. Super soft. Totally ignored. What did your cat pick over the expensive thing you bought? Tell me below! 📦🐾",
+"hashtags":["#cat","#cats","#catlovers","#funnycats","#shorts"],"bgm":"cheerful",
+"scenes":[
+{"bg":"living_day","cats":[{"id":"oreo","coat":"hachiware","pose":"sit","expr":"normal","x":330,"scale":0.95,"voice":"cat"}],"props":[{"type":"cushion","x":790,"y":1420,"scale":1.1,"anim":"drop"}],"lines":[
+ {"text":"I bought my cat a *fancy* new bed","sfx":"chime","fx":"sparkle"},
+ {"who":"soft","text":"Look, sweetie! It's *so soft*!","set":{"oreo":{"expr":"jito","look":[1,0.4]}}}]},
+{"bg":"living_day","camera":"zoom_in","cats":[{"id":"oreo","coat":"hachiware","pose":"sit","expr":"jito","scale":1.15,"voice":"cat"}],"lines":[
+ {"who":"oreo","text":"Hmm. And what did it *come in*?","sfx":"mew","fx":"question","set":{"oreo":{"expr":"smug"}}}]},
+{"bg":"pop_yellow","cats":[{"id":"oreo","coat":"hachiware","pose":"box","expr":"love","scale":1.25,"enter":"pop","voice":"cat"}],"lines":[
+ {"text":"The *box*. Of course","sfx":"boing","camera":"punch","fx":"heart"},
+ {"who":"oreo","text":"Finally, a *real* bed!","set":{"oreo":{"expr":"happy","action":"bounce"}}}]},
+{"bg":"pop_blue","cats":[{"id":"oreo","coat":"hachiware","pose":"box","expr":"sleepy","scale":1.25,"voice":"cat"}],"lines":[
+ {"text":"Small, snug spaces are thought to help cats *feel safe*","sfx":"pop","set":{"oreo":{"expr":"sleep"}},"fx":"zzz"}]},
+{"bg":"living_night","cats":[{"id":"oreo","coat":"hachiware","pose":"box","expr":"smug","x":540,"scale":1.2,"voice":"cat"}],"lines":[
+ {"who":"soft","text":"So who gets the bed?"},
+ {"who":"oreo","text":"You do. *You're welcome*","sfx":"meow","camera":"punch","set":{"oreo":{"expr":"wink"}}},
+ {"text":"What did *your* cat pick instead?","fx":"heart"}]}]}
