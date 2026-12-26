@@ -1,0 +1,20 @@
+{"slug":"20261227-home-alone-en","lang":"en","title":"What your cat does while you're at work 🥹 #shorts","strip":"Meanwhile, at Home",
+"description":"They'd never admit it. Does your cat come to the door when you get home? 🥹🐾",
+"hashtags":["#cat","#cats","#catlovers","#wholesome","#shorts"],"bgm":"gentle",
+"scenes":[
+{"bg":"living_day","cats":[{"id":"coco","coat":"cream","pose":"sit","expr":"normal","scale":1.12,"voice":"cat"}],"lines":[
+ {"text":"You leave for work. Your cat says...","sfx":"pop"},
+ {"who":"coco","text":"Finally! The house is *mine*!","sfx":"mew","camera":"punch","set":{"coco":{"expr":"smug"}}}]},
+{"bg":"window_day","cats":[{"id":"coco","coat":"cream","pose":"belly","expr":"happy","scale":1.1,"voice":"cat"}],"props":[{"type":"clock","x":870,"y":1560,"scale":0.65,"text":"9:00"}],"lines":[
+ {"who":"coco","text":"Nap one. *Excellent*","fx":"note"}]},
+{"bg":"window_day","cats":[{"id":"coco","coat":"cream","pose":"loaf","expr":"jito","scale":1.2,"voice":"cat"}],"props":[{"type":"clock","x":870,"y":1600,"scale":0.65,"text":"1:00"}],"lines":[
+ {"who":"coco","text":"Nap two. It's a bit... *quiet*","fx":"dots"}]},
+{"bg":"window_sunset","camera":"zoom_in","cats":[{"id":"coco","coat":"cream","pose":"sit","expr":"sad","scale":1.12,"voice":"cat"}],"lines":[
+ {"text":"And then, they *wait*","pause":0.3},
+ {"who":"coco","text":"I'm not waiting. I just *like* this spot"}]},
+{"bg":"living_night","cats":[{"id":"coco","coat":"cream","pose":"sit","expr":"surprised","scale":1.12,"voice":"cat"}],"lines":[
+ {"text":"Click. The *door*","sfx":"thud","fx":"exclaim"},
+ {"who":"coco","text":"You're *home*!","sfx":"meow","camera":"punch","fx":"heart","set":{"coco":{"expr":"love","action":"bounce"}}},
+ {"who":"coco","text":"I mean... *you're late*","set":{"coco":{"expr":"jito","action":"none"}}}]},
+{"bg":"living_night","cats":[{"id":"coco","coat":"cream","pose":"loaf","expr":"happy","scale":1.2,"voice":"cat"}],"props":[{"type":"pethand","x":640,"y":960,"anim":"pet"}],"lines":[
+ {"text":"Does *your* cat meet you at the door?","sfx":"purr","fx":"purr"}]}]}

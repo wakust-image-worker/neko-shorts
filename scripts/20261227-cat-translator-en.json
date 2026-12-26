@@ -1,0 +1,19 @@
+{"slug":"20261227-cat-translator-en","lang":"en","title":"I translated my cat's meows. I regret it 🐈‍⬛ #shorts","strip":"Cat Translator 3000",
+"description":"Translations are 100% scientific. (They are not.) What is your cat always telling you? 🐈‍⬛🐾",
+"hashtags":["#cat","#cats","#blackcat","#funnycats","#shorts"],"bgm":"lofi",
+"scenes":[
+{"bg":"pop_purple","cats":[{"id":"momo","coat":"kuro","pose":"sit","expr":"normal","scale":1.15,"enter":"pop","voice":"cat2"}],"lines":[
+ {"text":"I *translated* my cat's meows","sfx":"meow","camera":"punch","fx":"note"}]},
+{"bg":"kitchen","cats":[{"id":"momo","coat":"kuro","pose":"sit","expr":"hungry","x":400,"scale":1.05,"voice":"cat2"}],"props":[{"type":"bowl","x":830,"y":1450,"scale":0.9}],"lines":[
+ {"text":"The *short* meow","sfx":"mew"},
+ {"who":"momo","text":"I can see the *bottom* of my bowl!","fx":"exclaim","set":{"momo":{"expr":"surprised"}}}]},
+{"bg":"living_day","cats":[{"id":"momo","coat":"kuro","pose":"stand","expr":"jito","scale":1.0,"voice":"cat2"}],"lines":[
+ {"text":"The *long* meow","sfx":"meow_low"},
+ {"who":"momo","text":"Open this door. No, I'm *not* going out","set":{"momo":{"expr":"smug"}}}]},
+{"bg":"window_sunset","cats":[{"id":"momo","coat":"kuro","pose":"loaf","expr":"sleepy","scale":1.25,"voice":"cat2"}],"lines":[
+ {"text":"The *silent* meow","pause":0.3},
+ {"who":"momo","text":"Too cute for sound","fx":"sparkle","set":{"momo":{"expr":"sparkle"}}}]},
+{"bg":"pop_pink","cats":[{"id":"momo","coat":"kuro","pose":"sit","expr":"happy","scale":1.12,"enter":"up","voice":"cat2"}],"lines":[
+ {"text":"Fun fact! Grown cats *rarely* meow at each other","sfx":"chime"},
+ {"text":"They mostly save it for *us*","fx":"heart","set":{"momo":{"expr":"love"}}},
+ {"who":"momo","text":"You're welcome. Now, *dinner*","sfx":"meow","set":{"momo":{"expr":"wink"}}}]}]}

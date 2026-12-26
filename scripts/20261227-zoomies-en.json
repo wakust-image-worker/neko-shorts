@@ -1,0 +1,19 @@
+{"slug":"20261227-zoomies-en","lang":"en","title":"POV: it's 4 AM and your cat has plans 💨 #shorts","strip":"The 4 AM Zoomies",
+"description":"If you live with a cat, you know this sound. What time do the zoomies start at your house? 💨🐾",
+"hashtags":["#cat","#cats","#zoomies","#funnycats","#shorts"],"bgm":"chase",
+"scenes":[
+{"bg":"bedroom","cats":[{"id":"tora","coat":"kijitora","pose":"sit","expr":"sparkle","x":400,"scale":1.0,"voice":"cat"}],"props":[{"type":"clock","x":850,"y":1330,"scale":0.9,"text":"4:00","anim":"shake"}],"lines":[
+ {"text":"It's *4 AM*. You're fast asleep","sfx":"dun"},
+ {"who":"tora","text":"Perfect. It's *race time*","sfx":"mew","camera":"punch","set":{"tora":{"expr":"smug"}}}]},
+{"bg":"living_night","camera":"still","cats":[{"id":"tora","coat":"kijitora","pose":"run","expr":"sparkle","x":280,"scale":0.95,"voice":"cat"}],"lines":[
+ {"text":"Lap one, the *hallway*!","sfx":"whoosh","fx":"dust","set":{"tora":{"x":600,"move":1.0}}},
+ {"text":"Lap two, *your face*!","sfx":"boing","camera":"shake","fx":"exclaim","set":{"tora":{"pose":"jump","x":480,"move":0.8}}}]},
+{"bg":"bedroom","cats":[{"id":"tora","coat":"kijitora","pose":"sit","expr":"surprised","scale":1.15,"voice":"cat"}],"lines":[
+ {"who":"soft","text":"What are you *doing*?!","fx":"sweat"},
+ {"who":"tora","text":"Cardio","pause":0.4,"set":{"tora":{"expr":"jito"}}}]},
+{"bg":"pop_blue","cats":[{"id":"tora","coat":"kijitora","pose":"stand","expr":"happy","scale":1.0,"enter":"up","voice":"cat"}],"lines":[
+ {"text":"Cats are often most active around *dawn and dusk*","sfx":"chime","set":{"tora":{"action":"sway"}}},
+ {"text":"Playtime before bed *may help*","set":{"tora":{"expr":"wink"}}}]},
+{"bg":"window_day","cats":[{"id":"tora","coat":"kijitora","pose":"sleep","expr":"sleep","scale":1.25,"voice":"cat"}],"lines":[
+ {"text":"And by the time you get up?","fx":"zzz"},
+ {"who":"tora","text":"Shh. *Some of us* are sleeping","sfx":"purr","camera":"punch"}]}]}
