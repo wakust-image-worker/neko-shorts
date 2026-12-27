@@ -24,7 +24,8 @@ EXPR = {  # eyes, mouth, extras
     'love': ('heart', 'smile', ('blush',)), 'sad': ('sad', 'frown', ('tear',)), 'sparkle': ('big', 'w', ('blush',)),
     'yawn': ('shut', 'yawn', ()), 'wink': ('wink', 'smile', ('blush',)), 'hungry': ('big', 'tongue', ('blush',)),
 }
-POSES = ['sit', 'wave', 'groom', 'loaf', 'knead', 'walk', 'run', 'jump', 'stretch', 'sleep', 'stand', 'belly', 'peek', 'box']
+POSES = ['sit', 'wave', 'groom', 'loaf', 'knead', 'walk', 'run', 'jump', 'stretch', 'sleep', 'stand', 'belly', 'peek', 'box',
+         'pounce', 'swat', 'shakeoff', 'dance', 'hang', 'climb', 'roll', 'tub', 'hide']
 
 
 def shape(c, p, col, inner=None, lw=LW):
@@ -221,9 +222,9 @@ def draw(c, t, coat='chatora', pose='sit', expr='normal', talk=0., look=(0, 0), 
     limb = {'tux': co['light'], 'tabby': co['light'], 'point': co['dark']}.get(co['pat'])
     if pose != 'jump':
         sw = {'sleep': 260, 'loaf': 235, 'knead': 235, 'walk': 220, 'run': 220, 'stretch': 260, 'belly': 260}.get(pose, 185)
-        if pose not in ('peek',): c.drawPath(oval(0, 4, sw, 24), fill('#5a3a40', .16))
+        if pose not in ('peek', 'hang', 'climb', 'tub', 'hide'): c.drawPath(oval(0, 4, sw, 24), fill('#5a3a40', .16))
 
-    if pose in ('sit', 'wave', 'groom'):
+    if pose in ('sit', 'wave', 'groom', 'swat', 'shakeoff'):
         tail(c, 118, -46, -.35, t + seed, co, curl=-.17, wag=.6)
         b = path(('M', 0, -318), ('C', 110, -318, 132, -210, 160, -110), ('C', 182, -20, 130, 2, 0, 2),
                  ('C', -130, 2, -182, -20, -160, -110), ('C', -132, -210, -110, -318, 0, -318))
@@ -232,14 +233,18 @@ def draw(c, t, coat='chatora', pose='sit', expr='normal', talk=0., look=(0, 0), 
         for s in (-1, 1): c.drawPath(path(('M', s * 88, -88), ('Q', s * 100, -46, s * 92, -18), close=False), line(OUT, 6, .7))
         c.restore()
         paw(c, 46, -14, co)
-        if pose == 'sit': paw(c, -46, -14, co)
+        if pose in ('sit', 'shakeoff'): paw(c, -46, -14, co)
         hy = -388 + br * 3 + nod
         if pose == 'groom':
             k = math.sin(t * 6.5 * speed)
             H(0, hy + 6 + k * 5, 1, -7 + k * 3)
             tube(c, [(-96, -190), (-170, -210), (-118 + k * 10, -290 + k * 26)], 48, co['main'], limb, .55, join=True)
+        elif pose == 'shakeoff':        # ぶるぶると水を飛ばす
+            H(math.sin(t * 34) * 12, hy, 1, math.sin(t * 34) * 13)
         else:
             H(0, hy, 1, math.sin(t * 1.5 + seed) * 2.5)
+            if pose == 'swat':          # 猫パンチ
+                for s in (-1, 1): k = max(0, math.sin(t * 13 * speed + (0 if s > 0 else math.pi))); tube(c, [(s * 96, -190), (s * (170 + 30 * k), -215 - 30 * k), (s * (150 + 130 * k), -250 - 90 * k)], 50, co['main'], limb, .6, join=True)
             if pose == 'wave':
                 k = math.sin(t * 9 * speed)
                 tube(c, [(-100, -190), (-210, -230), (-232 + k * 26, -372)], 50, co['main'], limb, .6, join=True)
@@ -291,6 +296,53 @@ def draw(c, t, coat='chatora', pose='sit', expr='normal', talk=0., look=(0, 0), 
         tail(c, 220, -70, 1.9, t * .3, co, n=10, seg=34, curl=.17, wag=.12, w=44)
         H(-92, -112 - br * 3, .92, -9)
         return -92, -112
+    if pose == 'pounce':     # 伏せてお尻をふりふり、飛びかかる直前
+        k = math.sin(t * 15 * speed) * 9
+        tail(c, -196 + k, -214, -2.0, t + seed, co, curl=.12, wag=1.1, sp=7)
+        tube(c, [(-150 + k, -130), (-190 + k * .5, -70), (-150, -22)], 56, co['main'], limb, .74, join=True)
+        b = path(('M', -170 + k, -262), ('C', -60 + k, -280, 60, -190, 150, -170), ('C', 230, -150, 220, -14, 120, -12), ('C', 0, -4, -80, -20, -140, -50), ('C', -262 + k, -80, -270 + k, -250, -170 + k, -262))
+        shape(c, b, co['main'], lambda: body_marks(c, co, -20, -150, 200, 100, True))
+        tube(c, [(-90 + k, -100), (-130 + k * .5, -56), (-84, -20)], 56, co['main'], limb, .74, join=True)
+        for x in (110, 210): paw(c, x + 26, -16, co, 54, 30)
+        H(150, -186 + abs(k) * .5, .95, 3); return 150, -186
+    if pose in ('hang', 'climb'):   # 前足でつかまる。原点=つかんでいる所(上端)
+        q = math.sin(t * (8 if pose == 'climb' else 2.4) * speed); c.save(); c.rotate(q * (3 if pose == 'climb' else 9))
+        tail(c, 20, 560, 1.4, t + seed, co, curl=.1, wag=.9, sp=5)
+        for s in (-1, 1): k = q * s * (34 if pose == 'climb' else 14); tube(c, [(s * 70, 500), (s * 120, 560 + k), (s * 96, 640 + k)], 54, co['main'], limb, .65, join=True)
+        shape(c, path(('M', 0, 190), ('C', 110, 200, 130, 330, 138, 430), ('C', 146, 560, 90, 580, 0, 580), ('C', -90, 580, -146, 560, -138, 430), ('C', -130, 330, -110, 200, 0, 190)), co['main'], lambda: body_marks(c, co, 0, 390, 138, 180))
+        for s in (-1, 1): k = q * s * (40 if pose == 'climb' else 0); tube(c, [(s * 80, 300), (s * 270, 230 + k * .5), (s * 232, 10 + k)], 50, co['main'], limb, .62, join=True)
+        H(0, 190, .94, -q * 5); c.restore(); return 0, 190
+    if pose == 'roll':       # ごろごろ転がる
+        c.save(); c.translate(0, -170); c.rotate((t * 260 * speed) % 360)
+        shape(c, oval(0, 0, 178, 172), co['main'], lambda: body_marks(c, co, 0, 20, 178, 172))
+        tail(c, 120, 118, 2.6, t, co, n=7, curl=.2, wag=.1)
+        for x, y in ((-90, 110), (-10, 146), (96, 60)): paw(c, x, y, co, 44, 32)
+        H(0, -56, .86, 0); c.restore(); return 0, -200
+    if pose == 'dance':      # 左右にステップ
+        q = math.sin(t * 7 * speed); c.save(); c.translate(q * 34, -abs(math.cos(t * 7 * speed)) * 34); c.rotate(q * 9)
+        tail(c, 90, -70, -.1, t + seed, co, curl=-.2, wag=1.1, sp=7)
+        for s in (-1, 1): paw(c, s * 62, -14 - max(0, q * s) * 34, co, 58, 32)
+        shape(c, path(('M', 0, -360), ('C', 100, -360, 118, -240, 138, -130), ('C', 150, -30, 100, -12, 0, -12), ('C', -100, -12, -150, -30, -138, -130), ('C', -118, -240, -100, -360, 0, -360)), co['main'], lambda: body_marks(c, co, 0, -180, 138, 160))
+        H(0, -436, 1, -q * 10)
+        for s in (-1, 1): k = max(0, q * s); tube(c, [(s * 92, -232), (s * (180 + 20 * k), -230 - 60 * k), (s * (220 - 40 * k), -170 - 280 * k)], 48, co['main'], limb, .6, join=True)
+        c.restore(); return 0, -436
+    if pose == 'tub':        # 泡のお風呂で大あばれ
+        w = 640; q = math.sin(t * 12 * speed)
+        for s in (-1, 1): tube(c, [(s * 90, -250), (s * 210, -300 - 40 * q * s), (s * 236, -400 - 80 * q * s)], 50, co['main'], limb, .6, join=True)
+        H(0, -372 + abs(q) * 14, 1, q * 6)
+        for i in range(9): shape(c, oval(-256 + i * 64, -240 - 14 * math.sin(t * 5 + i), 58, 48), '#ffffff', lw=6)
+        c.save(); c.translate(0, -486 + abs(q) * 14); c.rotate(q * 6); [shape(c, oval(x, y, r, r * .8), '#ffffff', lw=6) for x, y, r in ((-40, -10, 36), (36, -12, 38), (0, -40, 34))]; c.restore()
+        for s in (-1, 1): shape(c, oval(s * 210, -14, 36, 26), '#f0c46a')
+        shape(c, path(('M', -w / 2, -220), ('L', w / 2, -220), ('C', w / 2 - 6, -60, w / 2 - 70, -20, w / 2 - 130, -20), ('L', -w / 2 + 130, -20), ('C', -w / 2 + 70, -20, -w / 2 + 6, -60, -w / 2, -220)), '#ffffff', lambda: c.drawRect(skia.Rect.MakeXYWH(-400, -90, 800, 90), fill('#d6e6ee')))
+        shape(c, rrect(-w / 2 - 26, -250, w + 52, 44, 22), '#ffffff'); return 0, -372
+    if pose == 'hide':       # 毛布にもぐって顔だけ出す
+        tail(c, 236, -40, -.3, t + seed, co, n=7, curl=-.2, wag=.9)
+        k = math.sin(t * 3) * 8; b = path(('M', -300, 0), ('C', -300, -260, -160, -400 - k, 0, -400 - k), ('C', 180, -400 - k, 290, -230, 300, 0))
+        shape(c, b, '#8c9fd6', lambda: [c.drawPath(star(x, y, 24, 5, .5), fill('#ffffff', .6)) for x, y in ((-210, -90), (-150, -260), (170, -290), (230, -110), (10, -370))])
+        o = path(('M', -190, 0), ('C', -230, -190, -130, -310 - k, 0, -310 - k), ('C', 130, -310 - k, 230, -190, 190, 0)); shape(c, o, '#39345a')
+        c.save(); c.clipPath(o, skia.ClipOp.kIntersect, True); H(0, -120 + k + nod, .92, math.sin(t * 1.8) * 5); c.restore(); c.drawPath(o, line(OUT, LW))
+        for s in (-1, 1): paw(c, s * 76, -8, co, 48, 30)
+        return 0, -130
     if pose == 'stand':
         tail(c, 90, -70, -.1, t + seed, co, curl=-.2, wag=.7)
         paw(c, -62, -14, co, 58, 32); paw(c, 62, -14, co, 58, 32)

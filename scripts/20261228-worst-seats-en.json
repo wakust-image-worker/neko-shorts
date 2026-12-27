@@ -1,18 +1,179 @@
-{"slug":"20261228-worst-seats-en","lang":"en","title":"Top 3 places your cat WILL sit 💻 #shorts","strip":"Ranked by Your Cat",
-"description":"Number one gets all of us. Where does your cat always sit at the worst possible time? 💻🐾",
-"hashtags":["#cat","#cats","#catlovers","#funnycats","#shorts"],"bgm":"cheerful",
-"scenes":[
-{"bg":"pop_blue","cats":[{"id":"ash","coat":"gray","pose":"sit","expr":"smug","scale":1.15,"enter":"pop","voice":"cat"}],"lines":[
- {"text":"Three places your cat *will* sit","sfx":"drumroll","camera":"punch"}]},
-{"bg":"living_day","cats":[{"id":"ash","coat":"gray","pose":"loaf","expr":"happy","scale":1.2,"voice":"cat"}],"props":[{"type":"cushion","x":540,"y":1450,"scale":1.5,"layer":"back"}],"lines":[
- {"text":"Number three, your *warm* chair","sfx":"pop"},
- {"who":"ash","text":"You stood up. It's *mine* now","set":{"ash":{"expr":"smug"}}}]},
-{"bg":"pop_green","cats":[{"id":"ash","coat":"gray","pose":"sit","expr":"normal","x":360,"scale":1.0,"voice":"cat"}],"props":[{"type":"laptop","x":800,"y":1430,"scale":0.9}],"lines":[
- {"text":"Number two, your *laptop*","sfx":"pop"},
- {"who":"ash","text":"I sent your boss an *email*","sfx":"mew","fx":"sparkle","camera":"punch","set":{"ash":{"expr":"wink"}}}]},
-{"bg":"bedroom","cats":[{"id":"ash","coat":"gray","pose":"stand","expr":"jito","scale":1.0,"voice":"cat"}],"lines":[
- {"text":"And number one...","sfx":"drumroll","pause":0.4},
- {"text":"*Your face*. At 5 AM","sfx":"boing","camera":"shake","set":{"ash":{"pose":"loaf","expr":"happy","scale":1.35}}},
- {"who":"ash","text":"Good morning! I'm *hungry*","sfx":"meow","set":{"ash":{"expr":"hungry"}}}]},
-{"bg":"pop_yellow","cats":[{"id":"ash","coat":"gray","pose":"wave","expr":"smile","scale":1.12,"voice":"cat"}],"lines":[
- {"text":"Where does *your* cat always sit?","sfx":"chime","fx":"question"}]}]}
+{
+ "slug": "20261228-worst-seats-en",
+ "lang": "en",
+ "title": "Top 3 places your cat WILL sit 💻 #shorts",
+ "strip": "Ranked by Your Cat",
+ "description": "Number one gets all of us. Where does your cat always sit at the worst possible time? 💻🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#catlovers",
+  "#funnycats",
+  "#shorts"
+ ],
+ "bgm": "cheerful",
+ "scenes": [
+  {
+   "bg": "sunroom",
+   "cats": [
+    {
+     "id": "ash",
+     "coat": "gray",
+     "pose": "roll",
+     "expr": "smug",
+     "scale": 1.05,
+     "voice": "cat",
+     "roam": "laps"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Three places your cat *will* sit",
+     "sfx": "drumroll",
+     "camera": "punch"
+    }
+   ]
+  },
+  {
+   "bg": "library",
+   "cats": [
+    {
+     "id": "ash",
+     "coat": "gray",
+     "pose": "loaf",
+     "expr": "happy",
+     "scale": 1.2,
+     "voice": "cat"
+    }
+   ],
+   "props": [
+    {
+     "type": "cushion",
+     "x": 540,
+     "y": 1450,
+     "scale": 1.5,
+     "layer": "back"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Number three, your *warm* chair",
+     "sfx": "pop"
+    },
+    {
+     "who": "ash",
+     "text": "You stood up. It's *mine* now",
+     "set": {
+      "ash": {
+       "expr": "smug"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "office",
+   "cats": [
+    {
+     "id": "ash",
+     "coat": "gray",
+     "pose": "swat",
+     "expr": "normal",
+     "x": 360,
+     "scale": 1.0,
+     "voice": "cat"
+    }
+   ],
+   "props": [
+    {
+     "type": "laptop",
+     "x": 800,
+     "y": 1430,
+     "scale": 0.9
+    }
+   ],
+   "lines": [
+    {
+     "text": "Number two, your *laptop*",
+     "sfx": "pop"
+    },
+    {
+     "who": "ash",
+     "text": "I sent your boss an *email*",
+     "sfx": "mew",
+     "fx": "sparkle",
+     "camera": "punch",
+     "set": {
+      "ash": {
+       "expr": "wink"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "cats": [
+    {
+     "id": "ash",
+     "coat": "gray",
+     "pose": "pounce",
+     "expr": "jito",
+     "scale": 1.0,
+     "voice": "cat"
+    }
+   ],
+   "lines": [
+    {
+     "text": "And number one...",
+     "sfx": "drumroll",
+     "pause": 0.4
+    },
+    {
+     "text": "*Your face*. At 5 AM",
+     "sfx": "boing",
+     "camera": "shake",
+     "set": {
+      "ash": {
+       "pose": "loaf",
+       "expr": "happy",
+       "scale": 1.35
+      }
+     }
+    },
+    {
+     "who": "ash",
+     "text": "Good morning! I'm *hungry*",
+     "sfx": "meow",
+     "set": {
+      "ash": {
+       "expr": "hungry"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "rooftop",
+   "cats": [
+    {
+     "id": "ash",
+     "coat": "gray",
+     "pose": "wave",
+     "expr": "smile",
+     "scale": 1.12,
+     "voice": "cat"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Where does *your* cat always sit?",
+     "sfx": "chime",
+     "fx": "question"
+    }
+   ],
+   "air": "fireflies"
+  }
+ ],
+ "style": 4
+}

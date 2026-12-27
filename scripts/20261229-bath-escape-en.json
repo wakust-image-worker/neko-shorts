@@ -1,0 +1,267 @@
+{
+ "slug": "20261229-bath-escape-en",
+ "lang": "en",
+ "style": 9,
+ "title": "Bath day: the great escape 🛁 #shorts",
+ "strip": "Bath Day Fugitive",
+ "description": "One tub. One cat. Zero cooperation. How does your cat feel about bath day? 🛁🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#catlovers",
+  "#funnycats",
+  "#shorts"
+ ],
+ "bgm": "chase",
+ "scenes": [
+  {
+   "bg": "bathroom",
+   "air": "bubbles",
+   "cats": [
+    {
+     "id": "leo",
+     "coat": "chatora",
+     "pose": "tub",
+     "expr": "surprised",
+     "y": 1450,
+     "scale": 1.15,
+     "voice": "cat"
+    }
+   ],
+   "props": [
+    {
+     "type": "duck",
+     "x": 880,
+     "y": 1530,
+     "scale": 0.9,
+     "anim": "bounce"
+    }
+   ],
+   "lines": [
+    {
+     "text": "It was supposed to be a *quick bath*",
+     "sfx": "splash",
+     "fx": [
+      {
+       "type": "splash",
+       "on": "leo"
+      }
+     ],
+     "camera": "shake"
+    },
+    {
+     "who": "leo",
+     "text": "I did *not* agree to this!",
+     "sfx": [
+      "meow_low",
+      "splash"
+     ],
+     "fx": "splash",
+     "set": {
+      "leo": {
+       "expr": "angry"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "hallway",
+   "scroll": 1500,
+   "air": "speed",
+   "camera": "still",
+   "cats": [
+    {
+     "id": "leo",
+     "coat": "chatora",
+     "pose": "run",
+     "expr": "surprised",
+     "x": 430,
+     "scale": 1.05,
+     "action": "none",
+     "voice": "cat"
+    }
+   ],
+   "lines": [
+    {
+     "text": "The suspect fled down the hall, *soaking wet*",
+     "sfx": [
+      "whoosh",
+      "patter"
+     ],
+     "fx": [
+      {
+       "type": "splash",
+       "on": "leo"
+      }
+     ]
+    },
+    {
+     "who": "leo",
+     "text": "You'll *never* catch me!",
+     "sfx": "patter",
+     "set": {
+      "leo": {
+       "expr": "smug"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "attic",
+   "camera": "zoom_in",
+   "cats": [
+    {
+     "id": "leo",
+     "coat": "chatora",
+     "pose": "peek",
+     "expr": "jito",
+     "y": 1215,
+     "scale": 1.1,
+     "voice": "cat"
+    }
+   ],
+   "props": [
+    {
+     "type": "trunk",
+     "x": 540,
+     "y": 1540,
+     "scale": 1.15
+    }
+   ],
+   "lines": [
+    {
+     "text": "He hid in the *attic*",
+     "sfx": "creak"
+    },
+    {
+     "who": "leo",
+     "text": "Shh. I'm a *box* now",
+     "sfx": "mew",
+     "fx": "sweat"
+    }
+   ]
+  },
+  {
+   "bg": "meadow",
+   "scroll": 1300,
+   "air": "petals",
+   "camera": "still",
+   "cats": [
+    {
+     "id": "leo",
+     "coat": "chatora",
+     "pose": "run",
+     "expr": "happy",
+     "x": 430,
+     "scale": 1.05,
+     "voice": "cat"
+    }
+   ],
+   "props": [
+    {
+     "type": "butterfly",
+     "x": 860,
+     "y": 950,
+     "anim": "float"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Then he found the *open door*",
+     "sfx": [
+      "chime",
+      "patter"
+     ]
+    },
+    {
+     "who": "leo",
+     "text": "*Freedom!*",
+     "sfx": "meow",
+     "camera": "punch",
+     "set": {
+      "leo": {
+       "pose": "jump",
+       "roam": "hops",
+       "expr": "sparkle"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "meadow",
+   "camera": "zoom_out",
+   "cats": [
+    {
+     "id": "leo",
+     "coat": "chatora",
+     "pose": "roll",
+     "expr": "love",
+     "roam": "laps",
+     "scale": 1.0,
+     "voice": "cat"
+    }
+   ],
+   "props": [
+    {
+     "type": "puddle",
+     "x": 540,
+     "y": 1405,
+     "scale": 1.5,
+     "layer": "back"
+    }
+   ],
+   "lines": [
+    {
+     "text": "And rolled in the *first puddle* he saw",
+     "sfx": [
+      "splash",
+      "boing"
+     ],
+     "fx": [
+      {
+       "type": "splash",
+       "on": "leo"
+      }
+     ],
+     "pause": 0.35
+    }
+   ]
+  },
+  {
+   "bg": "bathroom",
+   "air": "bubbles",
+   "cats": [
+    {
+     "id": "leo",
+     "coat": "chatora",
+     "pose": "tub",
+     "expr": "jito",
+     "y": 1450,
+     "scale": 1.15,
+     "voice": "cat"
+    }
+   ],
+   "lines": [
+    {
+     "text": "So... *bath number two*",
+     "sfx": "dun",
+     "camera": "punch"
+    },
+    {
+     "who": "leo",
+     "text": "I regret *nothing*",
+     "sfx": "mew",
+     "fx": "dots",
+     "set": {
+      "leo": {
+       "expr": "smug"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

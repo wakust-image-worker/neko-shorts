@@ -3,6 +3,7 @@
 1. `./setup.sh`。最新の main を取り込む。
 2. `scripts/` の過去の台本(題名・型・猫・背景・bgm)を見て、重ならない企画を3つ決める。`SCRIPT_GUIDE.md` に従い、
    `scripts/<公開日YYYYMMDD>-<名前>.json` を3本書く。3本は型・主役の猫・bgm を変える。見本の `sample-*` は投稿しない。
+   **景色と動きの多様性(SCRIPT_GUIDE の該当の節)を必ず守る。** 検査で止まったら別の場所に変え、検査をゆるめない。月に数回は `neko/places.py` に新しい場所を足す。
 3. `python3 make.py check` で読みを直し、`render` して `out/<slug>/check.jpg` を3本とも目で見て直す。
 4. `./publish.sh` で公開URLを得る。台本を main にコミットして push する。
 5. Buffer(組織 My organization / YouTube「猫の気持ちを理解したい」)に予約する。IDは list_channels で確かめる。

@@ -2,10 +2,12 @@
 import math, random, skia
 from .draw import *
 from .cat import shape, OUT, LW
+from . import places as pl
 
 W, H = 1080, 1920
 LANG = 'ja'
 GROUND = 1400          # 猫の足元の標準位置
+STYLE = 0              # 部屋の模様替えの番号(動画ごとに変える)
 
 
 def _room(c, wall, wall2, floor, floor2, base='#fff7ec', y=1240):
@@ -70,32 +72,81 @@ def _shelf(c, x, y, w):
     c.drawPath(rrect(x, y, w, 22, 8), fill('#b98555'))
 
 
-def background(c, name, t, seed=0):
-    if name == 'living_day':
-        _room(c, '#ffe9c9', '#ffdcb0', '#e2b07c', '#c98f5c'); _window(c, t, 330, 560, 420, 420, 'day'); _curtain(c, t, 330, 560, 420, 420, '#f7a99a')
-        _frame(c, 60, 650); _shelf(c, 830, 860, 220)
-        c.drawPath(oval(540, 1430, 500, 95), fill('#fff3df')); c.drawPath(oval(540, 1430, 440, 78), fill('#f9c9b0'))
-    elif name == 'living_night':
-        _room(c, '#5b5a8c', '#7a719f', '#7d6078', '#5e4860', '#a297b8'); _window(c, t, 330, 560, 420, 420, 'night'); _curtain(c, t, 330, 560, 420, 420, '#8e6fa8')
-        c.drawPath(oval(540, 1430, 500, 95), fill('#a88fb5')); c.drawPath(oval(540, 1430, 440, 78), fill('#bda4c6'))
+def _living(c, t, st, night):
+    """模様替えできる居間。壁・床・窓の位置・家具が番号で変わる"""
+    p = pl.room(c, st, night); k = 'night' if night else 'day'; lay = (st // 2 + st) % 4
+    if lay == 0:
+        _window(c, t, 330, 560, 420, 420, k); _curtain(c, t, 330, 560, 420, 420, p[5]); _frame(c, 60, 650); _shelf(c, 830, 860, 220)
+    elif lay == 1:
+        _window(c, t, 90, 540, 330, 400, k); _curtain(c, t, 90, 540, 330, 400, p[5]); pl.sofa(c, 540, 1290, 470, p[5] if p[5] != '#ffffff' else '#8fb1e3', '#fff3df'); _frame(c, 700, 640)
+    elif lay == 2:
+        _window(c, t, 640, 540, 360, 400, k); _curtain(c, t, 640, 540, 360, 400, p[5]); pl.shelf(c, 40, 640, 330, 4, 150, seed=st + 2); pl.pot(c, 470, 1262, .95, t)
+    else:
+        _window(c, t, 380, 520, 320, 440, k); _curtain(c, t, 380, 520, 320, 440, p[5]); pl.lamp(c, 170, 1290); pl.pot(c, 960, 1290, 1.15, t); _shelf(c, 800, 800, 220)
+    pl.rug(c, st, p[6], p[7])
+
+
+def _pop(c, name, t, st):
+    a, b = {'pop_pink': ('#ffc4d2', '#ffb0c3'), 'pop_blue': ('#b8e2f8', '#a2d5f2'), 'pop_green': ('#cdebb8', '#bbe0a2'), 'pop_purple': ('#d9ccf6', '#cbbaf0')}.get(name, ('#ffe28f', '#ffd76e'))
+    c.drawRect(skia.Rect.MakeLTRB(-400, -400, W + 400, H + 400), fill(a)); k = st % 5
+    if k == 0:
+        for i in range(12):
+            q = i * math.pi / 6 + t * .12
+            c.drawPath(path(('M', 540, 1100), ('L', 540 + 2200 * math.cos(q), 1100 + 2200 * math.sin(q)), ('L', 540 + 2200 * math.cos(q + .262), 1100 + 2200 * math.sin(q + .262))), fill(b))
+    elif k == 1:
+        for j in range(-2, 16):
+            for i in range(-2, 10): c.drawCircle((i * 150 + (j % 2) * 75 + t * 26) % 1500 - 200, j * 140, 34 + 8 * math.sin(t * 2 + i + j), fill(b))
+    elif k == 2:
+        for i in range(-14, 16): x = i * 180 + (t * 40) % 180; c.drawPath(path(('M', x, -400), ('L', x + 90, -400), ('L', x + 990, H + 400), ('L', x + 900, H + 400)), fill(b))
+    elif k == 3:
+        for i in range(9, 0, -1): c.drawCircle(540, 1100, i * 170 + (t * 60) % 170 * (1 if i < 9 else 0), fill(b if i % 2 else a))
+    else:
+        for j in range(-1, 12):
+            q = j * 190; pth = skia.Path(); pth.moveTo(-300, q + 90)
+            for i in range(9): x = -300 + i * 200 - (t * 50) % 200; pth.quadTo(x + 50, q - 60, x + 100, q); pth.quadTo(x + 150, q + 60, x + 200, q)
+            c.drawPath(pth, line(b, 60))
+    for i in range(10):
+        x, y = (i * 283) % 1080, (i * 391 - t * 40) % 1960; c.save(); c.translate(x, y); c.rotate(math.sin(t + i) * 20)
+        if st % 3 == 0: c.drawPath(oval(0, 12, 26, 21), fill('#ffffff', .5)); [c.drawPath(oval(d, -14 + abs(d) * .4, 9, 12), fill('#ffffff', .5)) for d in (-27, -10, 10, 27)]
+        elif st % 3 == 1: c.drawPath(star(0, 0, 38, 5, .5), fill('#ffffff', .55))
+        else: c.drawPath(heart(0, 0, 28), fill('#ffffff', .55))
+        c.restore()
+    c.drawPath(oval(540, 1430, 430, 74), fill('#ffffff', .5))
+
+
+def background(c, name, t, seed=0, o=0, st=None):
+    st = STYLE if st is None else st
+    if name in pl.PLACES: pl.PLACES[name](c, t, o, st); return
+    if name in ('living_day', 'living_night'): _living(c, t, st, name == 'living_night')
     elif name == 'bedroom':
-        _room(c, '#41477d', '#6a6aa3', '#5e5480', '#463e66', '#8a86b4'); _window(c, t, 90, 540, 340, 340, 'night')
-        c.drawPath(oval(860, 700, 260, 260), fill('#ffe7a0', .10 + .02 * math.sin(t))); c.drawPath(oval(860, 700, 150, 150), fill('#ffe7a0', .16))
-        c.drawPath(path(('M', 800, 750), ('L', 920, 750), ('L', 890, 660), ('L', 830, 660)), fill('#ffe3a3'))
-        c.drawPath(rrect(-40, 1000, 1160, 260, 60), fill('#b98a68')); c.drawPath(rrect(-60, 1180, 1200, 800, 70), fill('#f5efff')); c.drawPath(rrect(-60, 1330, 1200, 800, 70), fill('#9db4e8'))
-        for i in range(12): c.drawPath(star(40 + (i * 211) % 1040, 1480 + (i * 137) % 400, 20, 5, .5), fill('#ffffff', .4))
+        p = pl.room(c, st + 3, True); wx = 90 if st % 2 else 660; lx = 860 if st % 2 else 220; _window(c, t, wx, 540, 330, 340, 'night')
+        c.drawPath(oval(lx, 700, 260, 260), fill('#ffe7a0', .10 + .02 * math.sin(t))); c.drawPath(oval(lx, 700, 150, 150), fill('#ffe7a0', .16))
+        c.drawPath(path(('M', lx - 60, 750), ('L', lx + 60, 750), ('L', lx + 30, 660), ('L', lx - 30, 660)), fill('#ffe3a3'))
+        q, q2 = [('#9db4e8', '#ffffff'), ('#f2a7b5', '#fff0d0'), ('#8fc7b0', '#ffffff'), ('#e8c06e', '#ffffff'), ('#b49be0', '#ffe28f')][st % 5]
+        c.drawPath(rrect(-40, 1000, 1160, 260, 60), fill('#b98a68')); c.drawPath(rrect(-60, 1180, 1200, 800, 70), fill('#f5efff')); c.drawPath(rrect(-60, 1330, 1200, 800, 70), fill(q))
+        for i in range(12):
+            x, y = 40 + (i * 211) % 1040, 1480 + (i * 137) % 400
+            if st % 3 == 0: c.drawPath(star(x, y, 20, 5, .5), fill(q2, .5))
+            elif st % 3 == 1: c.drawPath(heart(x, y, 18), fill(q2, .5))
+        if st % 3 == 2: [c.drawRect(skia.Rect.MakeXYWH(-60 + i * 150, 1400, 60, 700), fill(q2, .3)) for i in range(8)]
     elif name == 'kitchen':
-        _room(c, '#d6f0e6', '#bfe5d8', '#f2dfc2', '#dcc09a'); 
-        for i in range(10):
-            for j in range(4): c.drawPath(rrect(i * 112 - 20, 600 + j * 92, 104, 84, 8), fill('#ffffff', .45))
-        c.drawPath(rrect(-40, 980, 700, 262, 14), fill('#f6b99b')); c.drawPath(rrect(-60, 960, 740, 34, 12), fill('#fffaf0'))
-        for x in (40, 260, 480): c.drawPath(rrect(x, 1030, 180, 180, 14), fill('#fbd0b8')); c.drawPath(rrect(x + 70, 1050, 40, 12, 6), fill('#c98f6c'))
-        c.drawPath(rrect(740, 560, 290, 684, 26), fill('#fffdf7')); c.drawLine(740, 800, 1030, 800, line('#cfd6d6', 6)); c.drawPath(rrect(764, 700, 14, 70, 7), fill('#b9c4c6')); c.drawPath(rrect(764, 830, 14, 110, 7), fill('#b9c4c6'))
-        c.drawPath(heart(900, 660, 26), fill('#f58a93'))
+        w1, w2, f1, f2, cab, cab2, fr = [('#d6f0e6', '#bfe5d8', '#f2dfc2', '#dcc09a', '#f6b99b', '#fbd0b8', '#fffdf7'), ('#fff0c4', '#fbe0a0', '#d9e4ea', '#b7c8d2', '#7fb0d6', '#a5cbe8', '#f7a99a'),
+                                         ('#f3dbe6', '#e8c4d6', '#f4ede4', '#d8cbbb', '#ffffff', '#f4eef2', '#8fd0c4'), ('#e6e2da', '#d2ccc0', '#a97a56', '#80583b', '#6f9a7b', '#8fb598', '#ffe08a')][st % 4]
+        pl.wall(c, 1240, w1, w2, ['stripe', 'dot', 'flower', 'panel'][st % 4]); pl.floor(c, 1240, f1, f2, ['plank', 'check', 'tile', 'zig'][st % 4])
+        c.save()
+        if st % 2: c.translate(W, 0); c.scale(-1, 1)
+        for i in range(-2, 12):
+            for j in range(4): c.drawPath(rrect(i * 112 - 20, 600 + j * 92, 104, 84, 8), fill('#ffffff', .45 if (i + j * (st % 3)) % 3 else .75))
+        c.drawPath(rrect(-140, 980, 800, 262, 14), fill(cab)); c.drawPath(rrect(-160, 960, 840, 34, 12), fill('#fffaf0'))
+        for x in (40, 260, 480): c.drawPath(rrect(x, 1030, 180, 180, 14), fill(cab2)); c.drawPath(rrect(x + 70, 1050, 40, 12, 6), fill('#c98f6c'))
+        c.drawPath(rrect(740, 560, 290, 684, 26), fill(fr)); c.drawLine(740, 800, 1030, 800, line('#cfd6d6', 6)); c.drawPath(rrect(764, 700, 14, 70, 7), fill('#b9c4c6')); c.drawPath(rrect(764, 830, 14, 110, 7), fill('#b9c4c6'))
+        c.drawPath(heart(900, 660, 26), fill('#f58a93')); c.restore()
     elif name in ('window_rain', 'window_sunset', 'window_day'):
         k = name.split('_')[1]
-        w = {'rain': ('#a9b8c9', '#c3cfda'), 'sunset': ('#ffcf9e', '#ffb98c'), 'day': ('#d9f0fb', '#c2e4f5')}[k]
-        _room(c, *w, '#c8a07c', '#a98060'); _window(c, t, 130, 520, 820, 620, k)
+        w = {'rain': [('#a9b8c9', '#c3cfda'), ('#9fb5b0', '#bfd0c8'), ('#b3aec9', '#cfcbe0')], 'sunset': [('#ffcf9e', '#ffb98c'), ('#f7b7a0', '#f19c8f'), ('#e8b3c2', '#d99ab4')], 'day': [('#d9f0fb', '#c2e4f5'), ('#e6f4d4', '#cfe7b4'), ('#fdf0c8', '#f8e0a0')]}[k][st % 3]
+        fl = [('#c8a07c', '#a98060'), ('#e7dccb', '#c9b99f'), ('#8f6a55', '#6b4c3b'), ('#9fb7c4', '#7d98a8')][st % 4]
+        pl.wall(c, 1240, *w, ['stripe', 'flower', 'panel', 'dot', 'wave'][st % 5]); pl.floor(c, 1240, *fl, ['plank', 'carpet', 'long', 'tile'][st % 4]); c.drawRect(skia.Rect.MakeLTRB(-300, 1214, W + 300, 1240), fill('#fff7ec'))
+        _window(c, t, 130, 520, 820, 620, k)
         if k != 'rain': c.drawPath(path(('M', 200, 1260), ('L', 860, 1260), ('L', 1040, 1760), ('L', 40, 1760)), fill('#fff3b8', .32))
     elif name == 'garden':
         c.drawRect(skia.Rect.MakeLTRB(-200, -200, W + 200, 1300), grad(0, 1300, '#7cccf5', '#e0f6ff'))
@@ -118,23 +169,11 @@ def background(c, name, t, seed=0):
         c.drawRect(skia.Rect.MakeXYWH(795, 1205, 50, 60), fill('#7a5236')); c.drawPath(star(820, 635, 46, 5, .5), fill('#ffd95e'))
         for i in range(12): c.drawPath(oval(820 + ((i * 67) % 240 - 120) * (.4 + i / 20), 800 + i * 33, 14, 14), fill(['#ff6b6b', '#ffd95e', '#7cc9f5'][i % 3], .6 + .4 * math.sin(t * 5 + i)))
         c.drawPath(oval(540, 1430, 500, 95), fill('#f3e4d0'))
-    else:   # pop_xxx: 放射状のポップな背景(解説・ランキング向き)
-        a, b = {'pop_pink': ('#ffc4d2', '#ffb0c3'), 'pop_blue': ('#b8e2f8', '#a2d5f2'), 'pop_green': ('#cdebb8', '#bbe0a2'),
-                'pop_purple': ('#d9ccf6', '#cbbaf0')}.get(name, ('#ffe28f', '#ffd76e'))
-        c.drawRect(skia.Rect.MakeLTRB(-400, -400, W + 400, H + 400), fill(a))
-        for i in range(12):
-            q = i * math.pi / 6 + t * .12
-            c.drawPath(path(('M', 540, 1100), ('L', 540 + 2200 * math.cos(q), 1100 + 2200 * math.sin(q)), ('L', 540 + 2200 * math.cos(q + .262), 1100 + 2200 * math.sin(q + .262))), fill(b))
-        for i in range(10):
-            x, y = (i * 283) % 1080, (i * 391 - t * 40) % 1960
-            c.save(); c.translate(x, y); c.rotate(math.sin(t + i) * 20)
-            c.drawPath(oval(0, 12, 26, 21), fill('#ffffff', .5)); [c.drawPath(oval(d, -14 + abs(d) * .4, 9, 12), fill('#ffffff', .5)) for d in (-27, -10, 10, 27)]
-            c.restore()
-        c.drawPath(oval(540, 1430, 430, 74), fill('#ffffff', .5))
+    else: _pop(c, name, t, st)
 
 
 BACKGROUNDS = ['living_day', 'living_night', 'bedroom', 'kitchen', 'window_rain', 'window_sunset', 'window_day', 'garden', 'kotatsu',
-               'christmas', 'pop_yellow', 'pop_pink', 'pop_blue', 'pop_green', 'pop_purple']
+               'christmas', 'pop_yellow', 'pop_pink', 'pop_blue', 'pop_green', 'pop_purple'] + list(pl.PLACES)
 
 
 # ---- 小物(原点は底の中央) ----
@@ -196,6 +235,36 @@ def prop(c, kind, t, font=None, text=None):
     elif kind == 'pethand':  # 横から伸びてなでる手
         shape(c, path(('M', 520, -70), ('L', 90, -62), ('C', 20, -84, -76, -70, -108, -26), ('C', -120, 6, -70, 22, -20, 16), ('C', 20, 40, 70, 44, 110, 34), ('L', 520, 44)), '#ffd9bd', lambda: c.drawRect(skia.Rect.MakeXYWH(230, -120, 400, 240), fill('#f3c765')))
         for y in (-22, 2): c.drawLine(-86, y, -40, y - 4, line(OUT, 6))
+    elif kind == 'duck':
+        shape(c, path(('M', -90, -60), ('Q', -100, 0, -20, 0), ('Q', 80, 4, 96, -84), ('Q', 40, -60, 10, -76), ('L', -60, -80)), '#ffd84d'); shape(c, oval(-44, -116, 50, 48), '#ffd84d'); shape(c, path(('M', -90, -122), ('L', -134, -106), ('L', -88, -94)), '#ff9a3c', lw=6); c.drawPath(oval(-58, -128, 8, 9), fill('#33241f'))
+    elif kind == 'ball':
+        shape(c, oval(0, -70, 70, 70), '#ff7f7f', lambda: (c.drawPath(oval(-44, -70, 40, 90), fill('#ffffff')), c.drawPath(oval(48, -70, 34, 90), fill('#7cb8ea'))))
+    elif kind == 'butterfly':
+        k = .35 + .65 * abs(math.sin(t * 9))
+        for s in (-1, 1): shape(c, oval(s * 44 * k, -80, 44 * k, 48), '#ffb347', lw=6); shape(c, oval(s * 34 * k, -30, 32 * k, 32), '#ff8fa8', lw=6)
+        c.drawLine(0, -110, 0, -12, line(OUT, 13)); [c.drawLine(0, -108, d * 24, -146, line(OUT, 5)) for d in (-1, 1)]
+    elif kind == 'bird':
+        k = math.sin(t * 5) * 8; shape(c, path(('M', 70, -70), ('L', 130, -100), ('L', 120, -50)), '#5a9bd4', lw=7); shape(c, oval(0, -76, 80, 66), '#7cc0f0', lambda: c.drawPath(oval(-20, -40, 60, 44), fill('#ffffff'))); shape(c, path(('M', 0, -90), ('Q', 60, -110 + k, 76, -60 + k), ('Q', 30, -40, 0, -60)), '#5a9bd4', lw=6)
+        shape(c, path(('M', -76, -90), ('L', -112, -76), ('L', -74, -66)), '#ffa53d', lw=6); c.drawPath(oval(-40, -94, 8, 9), fill('#33241f')); [c.drawLine(d, -12, d, 0, line('#ffa53d', 8)) for d in (-16, 14)]
+    elif kind == 'tissue':
+        for i in range(6): c.drawPath(rrect(-250 + i * 84, -26 - 18 * (i % 2), 96, 34, 10), fill('#ffffff')); c.drawPath(rrect(-250 + i * 84, -26 - 18 * (i % 2), 96, 34, 10), line('#cfd6e0', 5))
+        shape(c, oval(210, -72, 76, 72), '#ffffff'); c.drawPath(oval(210, -72, 26, 25), fill('#c9a27c')); c.drawPath(oval(210, -72, 50, 47), line('#d5dbe4', 5))
+    elif kind == 'books':
+        for i, (w, h, co) in enumerate(((260, 50, '#74b8b0'), (220, 44, '#ef8d7b'), (240, 52, '#8c9fd6'), (190, 40, '#f3c765'))): y = -sum((50, 44, 52, 40)[:i]); shape(c, rrect(-w / 2 + (-1) ** i * 12, y - h, w, h, 8), co, lambda: c.drawRect(skia.Rect.MakeXYWH(w / 2 - 40, y - h + 10, 60, h - 20), fill('#fff7e6')), 7)
+    elif kind == 'leafpile':
+        for i in range(34): a = i * 2.4; r = 20 + i * 6.2; shape(c, oval(r * math.cos(a) * 1.15, -30 - max(0, 120 - r * .6) * abs(math.sin(a * 1.7)), 42, 26), ['#e8663a', '#f5b942', '#d9503c', '#f08a3c'][i % 4], lw=4)
+    elif kind == 'suitcase':
+        c.drawPath(rrect(-50, -250, 100, 60, 20), line(OUT, 18)); shape(c, rrect(-170, -210, 340, 210, 26), '#5fa8a0', lambda: [c.drawRect(skia.Rect.MakeXYWH(x, -210, 30, 210), fill('#f0d3a0')) for x in (-120, 90)])
+    elif kind == 'snowman':
+        shape(c, oval(0, -90, 110, 92), '#ffffff'); shape(c, oval(0, -230, 78, 74), '#ffffff'); shape(c, path(('M', 0, -236), ('L', -74, -222), ('L', 0, -214)), '#ff9a3c', lw=6); [c.drawPath(oval(d, -256, 9, 10), fill('#33241f')) for d in (-28, 24)]; [c.drawPath(oval(0, -120 + j * 44, 9, 9), fill('#33241f')) for j in range(2)]; shape(c, rrect(-80, -178, 160, 34, 16), '#ef6a72', lw=7)
+    elif kind == 'wand':     # 猫じゃらし
+        k = math.sin(t * 5) * 50; c.drawPath(path(('M', 260, -330), ('L', 120, -420), close=False), line('#b98555', 14)); c.drawPath(path(('M', 120, -420), ('Q', 20 + k * .4, -340, k, -150), close=False), line(OUT, 5))
+        for a, co in ((-26, '#ff8fa8'), (0, '#ffd35e'), (26, '#7cc9a0')): c.save(); c.translate(k, -150); c.rotate(a - k * .3); shape(c, oval(0, 52, 17, 54), co, lw=5); c.restore()
+    elif kind == 'puddle':
+        c.drawPath(oval(0, 0, 230, 40), fill('#8fd6f5', .9)); c.drawPath(oval(-40, -6, 90, 12), fill('#ffffff', .7))
+    elif kind == 'sofa': pl.sofa(c, -330, 0, 660, '#7fb0d6', '#cfe4f5')
+    elif kind == 'trunk':    # 屋根裏の宝箱
+        shape(c, rrect(-200, -170, 400, 170, 12), '#a56c45'); shape(c, path(('M', -206, -166), ('Q', -190, -290, 0, -290), ('Q', 190, -290, 206, -166)), '#b97e54'); [c.drawRect(skia.Rect.MakeXYWH(x, -262, 26, 258), fill('#f0c46a')) for x in (-140, 114)]; shape(c, rrect(-28, -196, 56, 62, 10), '#ffd35e', lw=6)
     elif kind == 'sign':     # 文字入りの看板
         f = skia.Font(font, 66); ls = (text or '').split('\n'); w = max([f.measureText(s) for s in ls] + [120]) + 90; h = 84 * len(ls) + 50
         shape(c, rrect(-13, -120, 26, 120, 4), '#b98555'); shape(c, rrect(-w / 2, -120 - h, w, h, 26), '#fffaf0')
@@ -203,8 +272,8 @@ def prop(c, kind, t, font=None, text=None):
 
 
 PROPS = ['bowl', 'empty_bowl', 'fish', 'churu', 'yarn', 'mouse', 'cup', 'laptop', 'phone', 'clock', 'kotatsu', 'cushion', 'box', 'tower',
-         'plant', 'gift', 'hand', 'pethand', 'sign']
-FX = ['heart', 'sparkle', 'zzz', 'note', 'question', 'exclaim', 'sweat', 'angry', 'dust', 'focus', 'confetti', 'purr', 'dots']
+         'plant', 'gift', 'hand', 'pethand', 'sign', 'duck', 'ball', 'butterfly', 'bird', 'tissue', 'books', 'leafpile', 'suitcase', 'snowman', 'wand', 'puddle', 'sofa', 'trunk']
+FX = ['heart', 'sparkle', 'zzz', 'note', 'question', 'exclaim', 'sweat', 'angry', 'dust', 'focus', 'confetti', 'purr', 'dots', 'splash', 'dizzy']
 
 
 def fx(c, kind, t, x, y, font):
@@ -259,6 +328,12 @@ def fx(c, kind, t, x, y, font):
         for i in range(2):
             s = 'purrrr' if LANG == 'en' else 'ゴロゴロ'; k = math.sin(t * 34 + i) * 4; px = x + (-470 if i == 0 else 210); py = y - 40 + i * 110
             px = max(40, min(W - 270, px)); c.drawString(s, px + k, py, f, line('#ffffff', 16)); c.drawString(s, px + k, py, f, fill('#f08a4b'))
+    elif kind == 'splash':
+        for i in range(26):
+            a = -math.pi * (.08 + .84 * ((i * 37) % 26) / 26); v = 520 + (i * 91) % 420; q = (t + (i % 3) * .28) % 1.0; px, py = x + (170 + v * q) * math.cos(a), y + 60 + 150 * math.sin(a) + v * q * math.sin(a) + 900 * q * q
+            c.drawPath(oval(px, py, 15 + i % 9, 19 + i % 9), fill('#7fd0f5', 1 - q * .7)); c.drawPath(oval(px - 4, py - 6, 5, 6), fill('#ffffff', 1 - q))
+    elif kind == 'dizzy':
+        for i in range(4): a = t * 5 + i * math.pi / 2; c.drawPath(star(x + 190 * math.cos(a), y - 190 + 44 * math.sin(a), 32, 5, .5), fill('#ffd23e')); c.drawPath(star(x + 190 * math.cos(a), y - 190 + 44 * math.sin(a), 32, 5, .5), line('#ffffff', 5))
     elif kind == 'dots':
         for i in range(3):
             if t > i * .3: c.drawPath(oval(x + 170 + i * 46, y - 170, 15, 15), fill('#4b342c')); c.drawPath(oval(x + 170 + i * 46, y - 170, 15, 15), line('#ffffff', 5))

@@ -153,7 +153,13 @@ def sfx(kind):
         for h in range(1, 13):
             g = np.exp(-((h * f - form) / 750) ** 2) + .35 * np.exp(-((h * f - 3300) / 700) ** 2) + (.25 if h == 1 else 0); x = x + np.sin(ph * h) * g
         return x * np.minimum(1, t * 22) * np.minimum(1, (d - t) * 9) * .42
+    if kind == 'splash': t = _t(.7); return noise(.7, 700, 7000, 5) * 1.1 + sum(np.concatenate([np.zeros(int(q * SR)), np.sin(2 * np.pi * (500 * _t(.12) + 2400 * _t(.12) ** 2)) * np.exp(-_t(.12) * 26), np.zeros(int(SR * .7) + 9)])[:len(t)] for q in (.12, .27, .41)) * .4
+    if kind == 'patter': x = np.zeros(int(1.1 * SR)); [add(x, noise(.05, 250, 1800, 55), i * .085, .9 if i % 2 else .6) for i in range(12)]; return x
+    if kind == 'bubble': x = np.zeros(int(.8 * SR)); [add(x, np.sin(2 * np.pi * ((420 + 90 * i) * _t(.1) + 1500 * _t(.1) ** 2)) * np.exp(-_t(.1) * 30), i * .12, .6) for i in range(5)]; return x
+    if kind == 'bird': x = np.zeros(int(.8 * SR)); [add(x, np.sin(2 * np.pi * (2600 * _t(.13) + 5 * np.sin(2 * np.pi * 14 * _t(.13)))) * np.sin(np.pi * _t(.13) / .13), i * .2, .3) for i in range(3)]; return x
+    if kind == 'wind': t = _t(1.6); return noise(1.6, 200, 1400, 0) * np.sin(np.pi * t / 1.6) ** 2 * 1.1
+    if kind == 'creak': t = _t(.8); return np.sign(np.sin(2 * np.pi * (70 * t + 45 * t ** 2))) * noise(.8, 300, 1700, 1) * np.sin(np.pi * t / .8) * 1.4
     return np.zeros(10)
 
 
-SFX = ['pop', 'boing', 'whoosh', 'chime', 'thud', 'crash', 'dun', 'drumroll', 'purr', 'meow', 'mew', 'meow_low']
+SFX = ['pop', 'boing', 'whoosh', 'chime', 'thud', 'crash', 'dun', 'drumroll', 'purr', 'meow', 'mew', 'meow_low', 'splash', 'patter', 'bubble', 'bird', 'wind', 'creak']

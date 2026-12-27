@@ -13,12 +13,32 @@ PANIMS = ['none', 'bounce', 'fall', 'roll', 'slide_l', 'slide_r', 'float', 'pet'
 ENTERS = ['none', 'left', 'right', 'up', 'down', 'pop']
 CAMS = ['zoom_in', 'zoom_out', 'pan_l', 'pan_r', 'still']
 CUTS = ['punch', 'shake', 'close', 'wide']
+ROAMS = ['none', 'laps', 'zigzag', 'hops', 'circle', 'bob', 'dash', 'up']
+
+
+def style_of(s):
+    """部屋の模様替えの番号。台本に style がなければ slug から決める"""
+    import zlib
+    return int(s.get('style', zlib.crc32(s.get('slug', '').encode()) % 40))
+
+
+def roam(kind, q, x, y, sp=1.):
+    """走り回る動き。戻り値: x, y, 向き(1=右, -1=左, 0=そのまま), 大きさ"""
+    a = q * 2.3 * sp
+    if kind == 'laps': return 540 + 240 * math.sin(a), y, 1 if math.cos(a) >= 0 else -1, 1
+    if kind == 'zigzag': return 540 + 240 * math.sin(a), y - 90 + 90 * math.cos(a * 2), 1 if math.cos(a) >= 0 else -1, 1
+    if kind == 'hops': return 540 + 230 * math.sin(a * .7), y - 230 * abs(math.sin(a * 2)), 1 if math.cos(a * .7) >= 0 else -1, 1
+    if kind == 'circle': return 540 + 240 * math.sin(a), y - 60 + 70 * math.cos(a + math.pi) * -1, 1 if math.cos(a) >= 0 else -1, 1 + .16 * math.cos(a)
+    if kind == 'bob': return x, y + 130 * (1 + math.sin(a * 1.4)) / 2, 0, 1
+    if kind == 'dash': k = (q * .75 * sp) % 1; n = int(q * .75 * sp); return (-420 + 1920 * k) if n % 2 == 0 else (1500 - 1920 * k), y, 1 if n % 2 == 0 else -1, 1
+    if kind == 'up': return x, y - 260 * smooth(q * .45 * sp), 0, 1
+    return x, y, 0, 1
 
 
 def set_lang(s):
     """台本の lang(ja / en) に合わせて、声・書体・改行を切り替える"""
     global LANG, FONT
-    LANG = audio.LANG = world.LANG = s.get('lang', 'ja'); FONT = None
+    LANG = audio.LANG = world.LANG = s.get('lang', 'ja'); FONT = None; world.STYLE = style_of(s)
 LANG = 'ja'
 
 
@@ -38,11 +58,12 @@ def validate(s):
         if bad: e.append('英語の台本に日本語が残っています: ' + ' '.join(bad[:5]))
     ok(s.get('bgm', 'cheerful'), list(audio.MOODS), 'bgm')
     for i, sc in enumerate(s.get('scenes', [])):
-        w = f'scenes[{i}]'; ok(sc.get('bg', 'pop_yellow'), world.BACKGROUNDS, w + '.bg'); ok(sc.get('camera'), CAMS, w + '.camera')
+        w = f'scenes[{i}]'; ok(sc.get('bg', 'pop_yellow'), world.BACKGROUNDS, w + '.bg'); ok(sc.get('camera'), CAMS, w + '.camera'); ok(sc.get('air'), world.pl.AIR, w + '.air')
+        if sc.get('scroll') and sc.get('bg') not in world.pl.SCROLL: e.append(f'{w}.scroll: 流せる場所は {", ".join(world.pl.SCROLL)}')
         ids = [k['id'] for k in sc.get('cats', [])]
         def chk(d, w):
             ok(d.get('coat'), list(cat.COATS), w + '.coat'); ok(d.get('pose'), cat.POSES, w + '.pose'); ok(d.get('expr'), list(cat.EXPR), w + '.expr')
-            ok(d.get('action'), ACTIONS, w + '.action'); ok(d.get('enter'), ENTERS, w + '.enter')
+            ok(d.get('action'), ACTIONS, w + '.action'); ok(d.get('enter'), ENTERS, w + '.enter'); ok(d.get('roam'), ROAMS, w + '.roam')
         for d in sc.get('cats', []):
             chk(d, f'{w}.cats[{d["id"]}]'); ok(d.get('voice'), list(audio.VOICES), w + '.voice')
         for d in sc.get('props', []): ok(d['type'], world.PROPS, w + '.props'); ok(d.get('anim'), PANIMS, w + '.props.anim')
@@ -164,6 +185,13 @@ def cat_state(S, cid, t):
     for key, df in (('x', 540), ('y', G), ('scale', 1.0)):
         st[key] = lerp(p.get(key, df), d.get(key, df), k)
     st['moving'] = i and abs(p.get('x', 540) - d.get('x', 540)) > 30 and t - kt < dur
+    r = i
+    while r and ks[r - 1][1].get('roam') == d.get('roam'): r -= 1
+    st['roam_t'] = t - max(ks[r][0], S['t0'])     # 行が変わっても動きを途切れさせない
+    if d.get('roam', 'none') != 'none':
+        rx, ry, face, rs = roam(d['roam'], st['roam_t'], st['x'], st['y'], d.get('speed', 1)); e = 1 if r == 0 else smooth(st['roam_t'] / .4)
+        st['x'] = lerp(st['x'], rx, e); st['y'] = lerp(st['y'], ry, e); st['scale'] *= rs
+        if face: st['flip'] = face < 0
     pose_t = kt
     while i and ks[i - 1][1].get('pose', 'sit') == d.get('pose', 'sit'): i -= 1; pose_t = ks[i][0]
     st['pose_t'] = t - max(pose_t, S['t0']); st['posed'] = i > 0
@@ -241,13 +269,15 @@ def draw_scene(c, S, t):
                 e = smooth(q / .25) * (1 - smooth((t - nxt) / .25)); st = cat_state(S, who or next(iter(S['keys'])), t)
                 z *= 1 + .38 * e; fx_ = lerp(540, st['x'], e); fy_ = lerp(1150, st['y'] - 330 * st['scale'], e)
     c.save(); c.translate(540 + px, lerp(1150, 1080, min(1, max(0, (z - 1.1) / .3))) + py); c.scale(z, z); c.translate(-fx_, -fy_)
-    world.background(c, sc.get('bg', 'pop_yellow'), t)
+    off = lt * sc.get('scroll', 0); bg = sc.get('bg', 'pop_yellow'); world.background(c, bg, t, o=off, st=sc.get('style'))
     heads = {}; pr = sc.get('props', [])
     for d in pr:
         if d.get('layer', 'front') == 'back': draw_prop(c, S, d, t)
     for d in sc.get('cats', []): draw_cat(c, S, d, t, heads)
     for d in pr:
         if d.get('layer', 'front') != 'back': draw_prop(c, S, d, t)
+    if bg in world.pl.FRONT: world.pl.FRONT[bg](c, t, off)
+    if sc.get('air'): world.pl.air(c, sc['air'], t, off)
     for kt, kind, on in S['fx']:
         life = {'dust': .8, 'exclaim': 1.6, 'question': 2.2, 'angry': 2.2, 'focus': 1.0, 'confetti': 4}.get(kind, 3.4)
         life = min([life] + [k2 - kt for k2, _, o2 in S['fx'] if k2 > kt and o2 == on])   # 次のエフェクトが出たら消す
