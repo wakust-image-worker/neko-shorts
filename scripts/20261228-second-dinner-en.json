@@ -1,0 +1,18 @@
+{"slug":"20261228-second-dinner-en","lang":"en","title":"Never trust a hungry cat 🍽️ #shorts","strip":"Operation: 2nd Dinner",
+"description":"They were fed. They will never admit it. Has your cat ever scammed you into a second dinner? 🍽️🐾",
+"hashtags":["#cat","#cats","#catlovers","#funnycats","#shorts"],"bgm":"mystery",
+"scenes":[
+{"bg":"kitchen","cats":[{"id":"max","coat":"sabatora","pose":"sit","expr":"smug","x":300,"scale":0.85,"voice":"cat"},{"id":"lily","coat":"mike","pose":"sit","expr":"normal","x":790,"scale":0.85,"flip":true,"voice":"cat2"}],"lines":[
+ {"text":"6 PM. The cats have *just* been fed","yomi":"Six P M. The cats have just been fed.","sfx":"dun"},
+ {"who":"max","text":"Okay. Remember *the plan*","set":{"max":{"expr":"jito"}}},
+ {"who":"lily","text":"Look *hungry*. Got it","set":{"lily":{"expr":"smug"}}}]},
+{"bg":"kitchen","camera":"zoom_in","cats":[{"id":"max","coat":"sabatora","pose":"stand","expr":"sad","x":300,"scale":0.82,"voice":"cat"},{"id":"lily","coat":"mike","pose":"sit","expr":"sad","x":790,"scale":0.85,"flip":true,"voice":"cat2"}],"lines":[
+ {"text":"Human number two walks in","sfx":"whoosh","fx":[{"type":"exclaim","on":"max"}]},
+ {"who":"max","text":"We haven't eaten in *years*!","sfx":"meow","camera":"punch"},
+ {"who":"soft","text":"Oh no! *Poor babies*!","fx":"sweat"}]},
+{"bg":"pop_yellow","cats":[{"id":"max","coat":"sabatora","pose":"sit","expr":"love","x":290,"scale":0.82,"voice":"cat"},{"id":"lily","coat":"mike","pose":"sit","expr":"sparkle","x":790,"scale":0.82,"flip":true,"voice":"cat2"}],"props":[{"type":"bowl","x":540,"y":1580,"scale":0.9,"anim":"drop"}],"lines":[
+ {"text":"And just like that, *dinner two*","sfx":"chime","fx":[{"type":"confetti"}]}]},
+{"bg":"living_night","cats":[{"id":"max","coat":"sabatora","pose":"loaf","expr":"happy","x":290,"scale":0.85,"voice":"cat"},{"id":"lily","coat":"mike","pose":"loaf","expr":"sleepy","x":790,"scale":0.85,"flip":true,"voice":"cat2"}],"lines":[
+ {"who":"soft","text":"Wait. Did *you* feed the cats?","fx":"question"},
+ {"who":"lily","text":"Act *asleep*. Now","sfx":"mew","set":{"lily":{"expr":"surprised"}}},
+ {"text":"Has your cat ever *tricked* you?","fx":"zzz","set":{"max":{"expr":"sleep"},"lily":{"expr":"sleep"}}}]}]}

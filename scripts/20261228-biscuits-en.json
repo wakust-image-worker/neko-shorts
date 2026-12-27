@@ -1,0 +1,18 @@
+{"slug":"20261228-biscuits-en","lang":"en","title":"Why cats make biscuits on you 🥹 #shorts","strip":"Cat Signals Decoded",
+"description":"Those little paws have a sweet backstory. Where does your cat make biscuits? 🥹🐾",
+"hashtags":["#cat","#cats","#catfacts","#makingbiscuits","#shorts"],"bgm":"gentle",
+"scenes":[
+{"bg":"living_night","cats":[{"id":"yuki","coat":"shiro","pose":"knead","expr":"sleepy","scale":1.15,"voice":"cat2"}],"lines":[
+ {"text":"Why does your cat do *this*?","camera":"close","focus":"yuki","sfx":"pop"},
+ {"who":"yuki","text":"Shh. I'm *baking*","sfx":"mew","set":{"yuki":{"expr":"smug"}}}]},
+{"bg":"pop_pink","camera":"zoom_out","cats":[{"id":"yuki","coat":"shiro","pose":"knead","expr":"happy","scale":1.1,"voice":"cat2"}],"lines":[
+ {"text":"People call it *making biscuits*","sfx":"chime","fx":"note"},
+ {"text":"And it's thought to start when they're *tiny*","set":{"yuki":{"expr":"smile"}}}]},
+{"bg":"bedroom","cats":[{"id":"mama","coat":"mike","pose":"loaf","expr":"happy","x":720,"scale":1.05},{"id":"yuki","coat":"shiro","pose":"knead","expr":"sleepy","x":290,"scale":0.6,"voice":"cat2"}],"lines":[
+ {"text":"Kittens knead *mom's belly* while they nurse","fx":[{"type":"heart","on":"mama"}]},
+ {"text":"Warm. Safe. *Loved*","set":{"yuki":{"expr":"happy"}},"pause":0.3}]},
+{"bg":"living_night","cats":[{"id":"yuki","coat":"shiro","pose":"knead","expr":"sleepy","scale":1.15,"voice":"cat2"}],"lines":[
+ {"text":"So when they do it on *you*...","camera":"wide"},
+ {"text":"it's often seen as a sign they feel *right at home*","fx":"heart","sfx":"purr","set":{"yuki":{"expr":"happy"}}}]},
+{"bg":"pop_yellow","cats":[{"id":"yuki","coat":"shiro","pose":"sit","expr":"wink","scale":1.12,"enter":"up","voice":"cat2"}],"lines":[
+ {"who":"yuki","text":"Biscuits are ready. That'll be *one fish*","sfx":"meow","fx":"sparkle"}]}]}
