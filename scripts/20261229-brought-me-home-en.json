@@ -1,0 +1,224 @@
+{
+ "slug": "20261229-brought-me-home-en",
+ "lang": "en",
+ "style": 23,
+ "title": "The day you brought me home 🥹 #shorts",
+ "strip": "A Rescue Cat's Diary",
+ "description": "From one box in the rain to the best spot in the house. When did your cat choose you? 🥹🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#rescuecat",
+  "#catlovers",
+  "#shorts"
+ ],
+ "bgm": "gentle",
+ "scenes": [
+  {
+   "bg": "alley",
+   "air": "rain",
+   "cats": [
+    {
+     "id": "bean",
+     "coat": "kijitora",
+     "voice": "cat2",
+     "pose": "box",
+     "expr": "sad",
+     "scale": 0.95
+    }
+   ],
+   "lines": [
+    {
+     "who": "bean",
+     "text": "I used to live in a *box*",
+     "sfx": "mew",
+     "camera": "close"
+    },
+    {
+     "who": "bean",
+     "text": "Then you *stopped walking*",
+     "sfx": "chime",
+     "set": {
+      "bean": {
+       "expr": "surprised"
+      }
+     },
+     "camera": "wide"
+    }
+   ]
+  },
+  {
+   "bg": "playroom",
+   "cats": [
+    {
+     "id": "bean",
+     "coat": "kijitora",
+     "voice": "cat2",
+     "pose": "hide",
+     "expr": "surprised",
+     "scale": 1.15
+    }
+   ],
+   "lines": [
+    {
+     "who": "bean",
+     "text": "On day one, I *hid* from you",
+     "sfx": "pop"
+    },
+    {
+     "who": "bean",
+     "text": "You just sat there and *waited*",
+     "set": {
+      "bean": {
+       "expr": "normal"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "cats": [
+    {
+     "id": "bean",
+     "coat": "kijitora",
+     "voice": "cat2",
+     "pose": "walk",
+     "expr": "normal",
+     "x": 330,
+     "scale": 0.95,
+     "enter": "left"
+    }
+   ],
+   "props": [
+    {
+     "type": "bowl",
+     "x": 830,
+     "y": 1440,
+     "scale": 0.85
+    }
+   ],
+   "lines": [
+    {
+     "who": "bean",
+     "text": "Day three, I tried your *food*",
+     "sfx": "patter",
+     "set": {
+      "bean": {
+       "x": 420,
+       "expr": "hungry",
+       "move": 1.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "autumn",
+   "air": "leaves",
+   "cats": [
+    {
+     "id": "bean",
+     "coat": "kijitora",
+     "voice": "cat2",
+     "pose": "pounce",
+     "expr": "sparkle",
+     "x": 440,
+     "scale": 1.05
+    }
+   ],
+   "props": [
+    {
+     "type": "butterfly",
+     "x": 800,
+     "y": 1000,
+     "anim": "float"
+    }
+   ],
+   "lines": [
+    {
+     "who": "bean",
+     "text": "Day thirty, I learned to *play*",
+     "sfx": "boing",
+     "set": {
+      "bean": {
+       "pose": "jump",
+       "roam": "hops",
+       "scale": 0.95
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "library",
+   "camera": "zoom_in",
+   "cats": [
+    {
+     "id": "bean",
+     "coat": "kijitora",
+     "voice": "cat2",
+     "pose": "sleep",
+     "expr": "sleep",
+     "scale": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "bean",
+     "text": "Now I *snore* in your reading chair",
+     "sfx": "purr",
+     "fx": "zzz"
+    }
+   ],
+   "props": [
+    {
+     "type": "cushion",
+     "x": 540,
+     "y": 1450,
+     "scale": 1.6,
+     "layer": "back"
+    }
+   ]
+  },
+  {
+   "bg": "window_rain",
+   "camera": "zoom_in",
+   "cats": [
+    {
+     "id": "bean",
+     "coat": "kijitora",
+     "voice": "cat2",
+     "pose": "sit",
+     "expr": "smile",
+     "scale": 1.12
+    }
+   ],
+   "lines": [
+    {
+     "who": "bean",
+     "text": "It's raining again today",
+     "set": {
+      "bean": {
+       "expr": "normal"
+      }
+     },
+     "pause": 0.35
+    },
+    {
+     "who": "bean",
+     "text": "But I'm on *this side* of the window",
+     "sfx": "chime",
+     "fx": "heart",
+     "camera": "close",
+     "set": {
+      "bean": {
+       "expr": "love"
+      }
+     },
+     "pause": 0.5
+    }
+   ]
+  }
+ ]
+}

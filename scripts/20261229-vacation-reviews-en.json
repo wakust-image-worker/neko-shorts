@@ -1,0 +1,209 @@
+{
+ "slug": "20261229-vacation-reviews-en",
+ "lang": "en",
+ "style": 14,
+ "title": "My cat reviews vacation spots ⭐ #shorts",
+ "strip": "Cat Travel Reviews",
+ "description": "Brutally honest travel reviews. Where would your cat go on vacation? ⭐🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#catlovers",
+  "#funnycats",
+  "#shorts"
+ ],
+ "bgm": "cheerful",
+ "scenes": [
+  {
+   "bg": "beach",
+   "scroll": 900,
+   "camera": "still",
+   "cats": [
+    {
+     "id": "koa",
+     "coat": "siamese",
+     "voice": "cat",
+     "pose": "run",
+     "expr": "sparkle",
+     "x": 430,
+     "scale": 1.05
+    }
+   ],
+   "lines": [
+    {
+     "text": "I let my cat review *vacation spots*",
+     "sfx": [
+      "chime",
+      "patter"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "beach",
+   "cats": [
+    {
+     "id": "koa",
+     "coat": "siamese",
+     "voice": "cat",
+     "pose": "knead",
+     "expr": "happy",
+     "scale": 1.15
+    }
+   ],
+   "lines": [
+    {
+     "text": "The *beach*",
+     "sfx": "pop"
+    },
+    {
+     "who": "koa",
+     "text": "World's biggest *litter box*. Five stars",
+     "sfx": "mew",
+     "camera": "punch",
+     "fx": "sparkle",
+     "set": {
+      "koa": {
+       "expr": "love"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "snow",
+   "air": "snow",
+   "cats": [
+    {
+     "id": "koa",
+     "coat": "siamese",
+     "voice": "cat",
+     "pose": "jump",
+     "expr": "surprised",
+     "roam": "hops",
+     "scale": 0.95
+    }
+   ],
+   "props": [
+    {
+     "type": "snowman",
+     "x": 880,
+     "y": 1330,
+     "scale": 0.9,
+     "layer": "back"
+    }
+   ],
+   "lines": [
+    {
+     "text": "The *snow*",
+     "sfx": "wind"
+    },
+    {
+     "who": "koa",
+     "text": "The floor *bit my feet*. One star",
+     "sfx": [
+      "meow_low",
+      "boing"
+     ],
+     "fx": "angry",
+     "set": {
+      "koa": {
+       "pose": "shakeoff",
+       "roam": "none",
+       "x": 470,
+       "expr": "angry",
+       "scale": 1.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "forest",
+   "cats": [
+    {
+     "id": "koa",
+     "coat": "siamese",
+     "voice": "cat",
+     "pose": "pounce",
+     "expr": "sparkle",
+     "x": 420,
+     "scale": 1.05
+    }
+   ],
+   "props": [
+    {
+     "type": "bird",
+     "x": 830,
+     "y": 1010,
+     "anim": "bounce",
+     "anim_line": 1
+    }
+   ],
+   "lines": [
+    {
+     "text": "The *forest*",
+     "sfx": "bird"
+    },
+    {
+     "who": "koa",
+     "text": "Live entertainment. But *no snacks*",
+     "sfx": "mew",
+     "set": {
+      "koa": {
+       "expr": "jito"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "living_day",
+   "cats": [
+    {
+     "id": "koa",
+     "coat": "siamese",
+     "voice": "cat",
+     "pose": "roll",
+     "expr": "love",
+     "roam": "laps",
+     "scale": 0.95
+    }
+   ],
+   "lines": [
+    {
+     "text": "And his *top pick*?",
+     "sfx": "drumroll",
+     "pause": 0.3
+    },
+    {
+     "who": "koa",
+     "text": "Your *suitcase*. You're not leaving",
+     "sfx": "meow",
+     "camera": "punch",
+     "fx": "heart",
+     "set": {
+      "koa": {
+       "pose": "loaf",
+       "roam": "none",
+       "x": 540,
+       "y": 1235,
+       "expr": "smug",
+       "scale": 1.0,
+       "move": 0.3
+      }
+     }
+    }
+   ],
+   "props": [
+    {
+     "type": "suitcase",
+     "x": 540,
+     "y": 1530,
+     "scale": 1.4,
+     "at_line": 1
+    }
+   ]
+  }
+ ]
+}
