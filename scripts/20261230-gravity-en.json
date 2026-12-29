@@ -1,0 +1,254 @@
+{
+ "slug": "20261230-gravity-en",
+ "lang": "en",
+ "style": 20,
+ "title": "My cat is studying gravity 🔬 #shorts",
+ "strip": "Dr. Nova's Lab",
+ "description": "For science. What has your cat knocked over this week? 🔬🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#blackcat",
+  "#funnycats",
+  "#shorts"
+ ],
+ "bgm": "lofi",
+ "scenes": [
+  {
+   "bg": "office",
+   "cats": [
+    {
+     "id": "nova",
+     "coat": "kuro",
+     "voice": "cat",
+     "pose": "stand",
+     "expr": "smug",
+     "x": 360,
+     "scale": 0.98
+    }
+   ],
+   "props": [
+    {
+     "type": "books",
+     "x": 800,
+     "y": 1430,
+     "scale": 1.25,
+     "layer": "back"
+    },
+    {
+     "type": "cup",
+     "x": 800,
+     "y": 1200,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "text": "My cat isn't naughty. She's a *scientist*",
+     "sfx": "chime",
+     "camera": "punch"
+    },
+    {
+     "who": "nova",
+     "text": "I study *gravity*",
+     "sfx": "mew",
+     "fx": "sparkle"
+    }
+   ]
+  },
+  {
+   "bg": "cafe",
+   "cats": [
+    {
+     "id": "nova",
+     "coat": "kuro",
+     "voice": "cat",
+     "pose": "pounce",
+     "expr": "jito",
+     "x": 350,
+     "scale": 1.0
+    }
+   ],
+   "props": [
+    {
+     "type": "books",
+     "x": 800,
+     "y": 1430,
+     "scale": 1.25,
+     "layer": "back"
+    },
+    {
+     "type": "cup",
+     "x": 800,
+     "y": 1200,
+     "scale": 1.0,
+     "anim": "fall",
+     "anim_line": 1,
+     "dx": 120
+    }
+   ],
+   "lines": [
+    {
+     "text": "Test one. Your *coffee*",
+     "sfx": "pop"
+    },
+    {
+     "who": "nova",
+     "text": "It fell. *Interesting*",
+     "sfx": [
+      "whoosh",
+      "crash"
+     ],
+     "camera": "shake",
+     "set": {
+      "nova": {
+       "pose": "swat",
+       "expr": "smug"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "living_night",
+   "cats": [
+    {
+     "id": "nova",
+     "coat": "kuro",
+     "voice": "cat",
+     "pose": "sit",
+     "expr": "normal",
+     "x": 350,
+     "scale": 1.0
+    }
+   ],
+   "props": [
+    {
+     "type": "books",
+     "x": 800,
+     "y": 1430,
+     "scale": 1.25,
+     "layer": "back"
+    },
+    {
+     "type": "plant",
+     "x": 800,
+     "y": 1200,
+     "scale": 0.8,
+     "anim": "fall",
+     "anim_line": 1,
+     "dx": 120
+    }
+   ],
+   "lines": [
+    {
+     "text": "Test two. The *plant*, at 3 AM",
+     "sfx": "dun"
+    },
+    {
+     "who": "nova",
+     "text": "*Also* fell",
+     "sfx": [
+      "whoosh",
+      "crash"
+     ],
+     "camera": "shake",
+     "set": {
+      "nova": {
+       "pose": "swat",
+       "expr": "smug"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "space",
+   "camera": "zoom_out",
+   "cats": [
+    {
+     "id": "nova",
+     "coat": "kuro",
+     "voice": "cat",
+     "pose": "swat",
+     "expr": "sparkle",
+     "x": 370,
+     "scale": 0.95,
+     "action": "float"
+    }
+   ],
+   "props": [
+    {
+     "type": "cup",
+     "x": 820,
+     "y": 1130,
+     "anim": "float"
+    },
+    {
+     "type": "fish",
+     "x": 700,
+     "y": 900,
+     "scale": 0.7,
+     "anim": "float",
+     "rot": -20
+    }
+   ],
+   "lines": [
+    {
+     "text": "Then she took her work to *space*",
+     "sfx": [
+      "whoosh",
+      "chime"
+     ]
+    },
+    {
+     "who": "nova",
+     "text": "Why won't it *fall*?!",
+     "sfx": "meow",
+     "camera": "punch",
+     "fx": "question",
+     "set": {
+      "nova": {
+       "expr": "surprised"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "garden",
+   "cats": [
+    {
+     "id": "nova",
+     "coat": "kuro",
+     "voice": "cat",
+     "pose": "roll",
+     "expr": "happy",
+     "roam": "laps",
+     "scale": 0.95
+    }
+   ],
+   "lines": [
+    {
+     "text": "These days, she tests it on *herself*",
+     "sfx": "boing"
+    },
+    {
+     "text": "What did *your* cat knock over today?",
+     "sfx": "chime",
+     "set": {
+      "nova": {
+       "pose": "wave",
+       "roam": "none",
+       "x": 540,
+       "expr": "wink",
+       "scale": 1.1,
+       "move": 0.3
+      }
+     },
+     "fx": "note"
+    }
+   ]
+  }
+ ]
+}
