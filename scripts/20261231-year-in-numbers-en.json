@@ -1,0 +1,141 @@
+{
+ "slug": "20261231-year-in-numbers-en",
+ "lang": "en",
+ "style": 17,
+ "title": "My cat's year in numbers 🥹 #shorts",
+ "strip": "Cat Year in Review",
+ "description": "Every number is a memory. What was your cat's best moment this year? 🥹🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#catlovers",
+  "#wholesome",
+  "#shorts"
+ ],
+ "bgm": "gentle",
+ "scenes": [
+  {
+   "bg": "window_sunset",
+   "cats": [
+    {
+     "id": "mimi",
+     "coat": "mike",
+     "voice": "cat2",
+     "pose": "sit",
+     "expr": "happy",
+     "scale": 1.12
+    }
+   ],
+   "lines": [
+    {
+     "who": "mimi",
+     "text": "Hi. Here's *our year* in numbers",
+     "sfx": "chime"
+    }
+   ]
+  },
+  {
+   "bg": "laundry",
+   "cats": [
+    {
+     "id": "mimi",
+     "coat": "mike",
+     "voice": "cat2",
+     "pose": "hide",
+     "expr": "smug",
+     "scale": 1.12
+    }
+   ],
+   "lines": [
+    {
+     "who": "mimi",
+     "text": "Clean laundry slept on. *All of it*",
+     "sfx": "purr"
+    }
+   ]
+  },
+  {
+   "bg": "christmas",
+   "cats": [
+    {
+     "id": "mimi",
+     "coat": "mike",
+     "voice": "cat2",
+     "pose": "climb",
+     "expr": "surprised",
+     "x": 828,
+     "y": 760,
+     "scale": 0.74
+    }
+   ],
+   "lines": [
+    {
+     "who": "mimi",
+     "text": "Trees climbed. *One*. Big one",
+     "sfx": "creak",
+     "camera": "shake"
+    }
+   ]
+  },
+  {
+   "bg": "underbed",
+   "cats": [
+    {
+     "id": "mimi",
+     "coat": "mike",
+     "voice": "cat2",
+     "pose": "loaf",
+     "expr": "normal",
+     "scale": 1.15
+    }
+   ],
+   "lines": [
+    {
+     "who": "mimi",
+     "text": "Times I hid from the vacuum. *Fifty-two*",
+     "sfx": "dun",
+     "fx": "sweat",
+     "set": {
+      "mimi": {
+       "expr": "jito"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "hallway",
+   "camera": "zoom_in",
+   "cats": [
+    {
+     "id": "mimi",
+     "coat": "mike",
+     "voice": "cat2",
+     "pose": "sit",
+     "expr": "normal",
+     "scale": 1.1
+    }
+   ],
+   "lines": [
+    {
+     "who": "mimi",
+     "text": "Days I waited for you by the door",
+     "pause": 0.4
+    },
+    {
+     "who": "mimi",
+     "text": "*Every single one*",
+     "sfx": "chime",
+     "fx": "heart",
+     "camera": "close",
+     "set": {
+      "mimi": {
+       "expr": "love"
+      }
+     },
+     "pause": 0.5
+    }
+   ]
+  }
+ ]
+}

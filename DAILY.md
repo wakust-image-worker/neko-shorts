@@ -64,3 +64,4 @@ list_posts は必ず channelIds で猫のチャンネルに絞る。同じ組織
 - 2026-12-28: 3本とも公開成功(新しい景色の初日)。再生数(12/28 19:58 時点): home-alone 2,101(高評価31、最多) / cat-translator 1,593(20) / zoomies 1,401(21) / bed-vs-box 1,375 / slow-blink 1,360 / sleep-quiz 1,301 / biscuits 1,253(13、公開8時間) / worst-seats 1,182(11、公開13時間)。ほっこり系が強いので1日1本は入れる。
 - 2026-12-29: bath-escape が 20:20 に公開成功。再生数(12/29 12:12 時点): home-alone 2,182(高評価31) / biscuits 1,285(13、コメント2) / worst-seats 1,226(12) / second-dinner 1,217(24、公開16時間)。
 - ネタの候補: 12/31 分は大みそか・新年の話(猫の新年の抱負など。花火の音で怖がらせる話は避ける)。
+- 2026-12-30: 17:30 gravity と 20:25 brought-me-home は公開成功(23:00 vacation は翌日確認)。再生数(12/30 18:10 時点): bath-escape 953(高評価8、公開22時間) / gravity 406(公開40分) / second-dinner 1,247(23)。

@@ -1,0 +1,220 @@
+{
+ "slug": "20261231-hide-and-seek-en",
+ "lang": "en",
+ "style": 11,
+ "title": "Two cats play hide and seek 🙈 #shorts",
+ "strip": "Hide & Seek Finals",
+ "description": "The world's worst hide and seek champions. Where does your cat always hide? 🙈🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#catlovers",
+  "#funnycats",
+  "#shorts"
+ ],
+ "bgm": "mystery",
+ "scenes": [
+  {
+   "bg": "barn",
+   "cats": [
+    {
+     "id": "pip",
+     "coat": "kijitora",
+     "voice": "cat",
+     "pose": "sit",
+     "expr": "smile",
+     "x": 300,
+     "scale": 0.88
+    },
+    {
+     "id": "snow",
+     "coat": "shiro",
+     "voice": "cat2",
+     "pose": "stand",
+     "expr": "happy",
+     "x": 790,
+     "scale": 0.84,
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "snow",
+     "text": "You count. *I'll hide*!",
+     "sfx": "mew"
+    },
+    {
+     "who": "pip",
+     "text": "One... two... what's *after two*?",
+     "sfx": "boing",
+     "fx": "question",
+     "set": {
+      "snow": {
+       "pose": "run",
+       "flip": false,
+       "x": 1500,
+       "move": 1.0
+      },
+      "pip": {
+       "expr": "surprised"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "camp",
+   "cats": [
+    {
+     "id": "snow",
+     "coat": "shiro",
+     "voice": "cat2",
+     "pose": "hide",
+     "expr": "smug",
+     "scale": 1.1
+    }
+   ],
+   "lines": [
+    {
+     "who": "snow",
+     "text": "He will *never* find me",
+     "sfx": "mew"
+    }
+   ]
+  },
+  {
+   "bg": "forest",
+   "scroll": 1200,
+   "camera": "still",
+   "cats": [
+    {
+     "id": "pip",
+     "coat": "kijitora",
+     "voice": "cat",
+     "pose": "run",
+     "expr": "sparkle",
+     "x": 430,
+     "scale": 1.0
+    }
+   ],
+   "props": [
+    {
+     "type": "butterfly",
+     "x": 850,
+     "y": 950,
+     "anim": "float"
+    }
+   ],
+   "lines": [
+    {
+     "text": "He searched for *nine seconds*",
+     "sfx": "patter"
+    },
+    {
+     "who": "pip",
+     "text": "Ooh, a *butterfly*!",
+     "sfx": "mew"
+    }
+   ]
+  },
+  {
+   "bg": "camp",
+   "air": "snow",
+   "cats": [
+    {
+     "id": "snow",
+     "coat": "shiro",
+     "voice": "cat2",
+     "pose": "hide",
+     "expr": "jito",
+     "scale": 1.1
+    }
+   ],
+   "lines": [
+    {
+     "text": "*Four hours* later",
+     "sfx": "wind"
+    },
+    {
+     "who": "snow",
+     "text": "I'm *so* good at this",
+     "sfx": "mew",
+     "set": {
+      "snow": {
+       "expr": "smug"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "cafe",
+   "cats": [
+    {
+     "id": "pip",
+     "coat": "kijitora",
+     "voice": "cat",
+     "pose": "dance",
+     "expr": "love",
+     "x": 300,
+     "scale": 0.84,
+     "enter": "left"
+    },
+    {
+     "id": "snow",
+     "coat": "shiro",
+     "voice": "cat2",
+     "pose": "dance",
+     "expr": "sparkle",
+     "x": 790,
+     "scale": 0.84,
+     "enter": "right",
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "type": "churu",
+     "x": 540,
+     "y": 1560,
+     "scale": 1.1,
+     "anim": "drop"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Then someone opened *the treats*",
+     "sfx": [
+      "whoosh",
+      "chime"
+     ],
+     "fx": [
+      {
+       "type": "confetti"
+      }
+     ]
+    },
+    {
+     "who": "pip",
+     "text": "Wait. Were we *playing* something?",
+     "sfx": "boing",
+     "camera": "punch",
+     "fx": "question",
+     "pause": 0.4,
+     "set": {
+      "pip": {
+       "pose": "sit",
+       "expr": "surprised",
+       "scale": 0.88
+      },
+      "snow": {
+       "pose": "sit",
+       "expr": "jito",
+       "scale": 0.88
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

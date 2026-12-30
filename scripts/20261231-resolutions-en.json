@@ -1,0 +1,170 @@
+{
+ "slug": "20261231-resolutions-en",
+ "lang": "en",
+ "style": 24,
+ "title": "My cat's New Year's resolutions 📝 #shorts",
+ "strip": "New Year, Same Cat",
+ "description": "He's working on himself. Sort of. What should your cat's resolution be? 📝🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#newyear",
+  "#funnycats",
+  "#shorts"
+ ],
+ "bgm": "cheerful",
+ "scenes": [
+  {
+   "bg": "rooftop",
+   "cats": [
+    {
+     "id": "ollie",
+     "coat": "hachiware",
+     "voice": "cat",
+     "pose": "stand",
+     "expr": "smug",
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "text": "My cat made *New Year's resolutions*",
+     "sfx": "chime",
+     "camera": "punch"
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "cats": [
+    {
+     "id": "ollie",
+     "coat": "hachiware",
+     "voice": "cat",
+     "pose": "pounce",
+     "expr": "sparkle",
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "text": "One. *Wake up earlier*",
+     "sfx": "pop"
+    },
+    {
+     "who": "ollie",
+     "text": "You, I mean. *4 AM* sharp",
+     "yomi": "You, I mean. Four A M, sharp.",
+     "sfx": "meow",
+     "camera": "shake",
+     "set": {
+      "ollie": {
+       "pose": "jump",
+       "roam": "hops",
+       "scale": 0.92
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "sunroom",
+   "cats": [
+    {
+     "id": "ollie",
+     "coat": "hachiware",
+     "voice": "cat",
+     "pose": "roll",
+     "expr": "happy",
+     "roam": "laps",
+     "scale": 0.98
+    }
+   ],
+   "lines": [
+    {
+     "text": "Two. *Exercise* more",
+     "sfx": "boing"
+    },
+    {
+     "who": "ollie",
+     "text": "I rolled over. *Twice*",
+     "sfx": "mew",
+     "set": {
+      "ollie": {
+       "pose": "belly",
+       "roam": "none",
+       "x": 560,
+       "expr": "smug",
+       "scale": 1.05,
+       "move": 0.3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "cats": [
+    {
+     "id": "ollie",
+     "coat": "hachiware",
+     "voice": "cat",
+     "pose": "sit",
+     "expr": "hungry",
+     "x": 360,
+     "scale": 1.0
+    }
+   ],
+   "props": [
+    {
+     "type": "fish",
+     "x": 810,
+     "y": 1380,
+     "scale": 1.1,
+     "anim": "bounce"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Three. Eat *less*",
+     "sfx": "pop"
+    },
+    {
+     "who": "ollie",
+     "text": "Less of mine. More of *yours*",
+     "sfx": "mew",
+     "camera": "punch",
+     "fx": "sparkle",
+     "set": {
+      "ollie": {
+       "pose": "swat",
+       "expr": "smug"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "rooftop",
+   "camera": "zoom_out",
+   "cats": [
+    {
+     "id": "ollie",
+     "coat": "hachiware",
+     "voice": "cat",
+     "pose": "dance",
+     "expr": "smile",
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "ollie",
+     "text": "Happy New Year, *human*!",
+     "sfx": "chime",
+     "fx": "confetti"
+    }
+   ]
+  }
+ ]
+}
