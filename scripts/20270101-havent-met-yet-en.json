@@ -1,0 +1,143 @@
+{
+ "slug": "20270101-havent-met-yet-en",
+ "lang": "en",
+ "style": 30,
+ "title": "To the human I haven't met yet 🖤 #shorts",
+ "strip": "A Shelter Cat's Letter",
+ "description": "Somewhere, a cat is waiting for you. If you've ever adopted one, tell me their name 🖤🐾",
+ "hashtags": [
+  "#cat",
+  "#blackcat",
+  "#adoptdontshop",
+  "#catlovers",
+  "#shorts"
+ ],
+ "bgm": "lofi",
+ "scenes": [
+  {
+   "bg": "window_day",
+   "cats": [
+    {
+     "id": "ink",
+     "coat": "kuro",
+     "voice": "cat2",
+     "pose": "sit",
+     "expr": "normal",
+     "scale": 1.12
+    }
+   ],
+   "lines": [
+    {
+     "who": "ink",
+     "text": "To the human I *haven't met* yet",
+     "sfx": "chime"
+    },
+    {
+     "who": "ink",
+     "text": "I live at the *shelter*. Third window",
+     "set": {
+      "ink": {
+       "pose": "wave",
+       "expr": "smile"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "autumn",
+   "scroll": 1100,
+   "air": "leaves",
+   "camera": "still",
+   "cats": [
+    {
+     "id": "ink",
+     "coat": "kuro",
+     "voice": "cat2",
+     "pose": "run",
+     "expr": "happy",
+     "x": 430,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "ink",
+     "text": "At night I dream about *running*",
+     "sfx": "patter"
+    }
+   ]
+  },
+  {
+   "bg": "beach",
+   "cats": [
+    {
+     "id": "ink",
+     "coat": "kuro",
+     "voice": "cat2",
+     "pose": "roll",
+     "expr": "love",
+     "roam": "laps",
+     "scale": 0.95
+    }
+   ],
+   "lines": [
+    {
+     "who": "ink",
+     "text": "And places I've *never seen*",
+     "sfx": "chime"
+    }
+   ]
+  },
+  {
+   "bg": "kotatsu",
+   "cats": [
+    {
+     "id": "ink",
+     "coat": "kuro",
+     "voice": "cat2",
+     "pose": "loaf",
+     "expr": "sleepy",
+     "scale": 1.1,
+     "y": 1420
+    }
+   ],
+   "lines": [
+    {
+     "who": "ink",
+     "text": "But mostly, I dream about *your lap*",
+     "sfx": "purr"
+    }
+   ]
+  },
+  {
+   "bg": "window_day",
+   "camera": "zoom_in",
+   "cats": [
+    {
+     "id": "ink",
+     "coat": "kuro",
+     "voice": "cat2",
+     "pose": "sit",
+     "expr": "smile",
+     "scale": 1.12
+    }
+   ],
+   "lines": [
+    {
+     "who": "ink",
+     "text": "Take your time. *I'll save you a seat*",
+     "sfx": "chime",
+     "fx": "heart",
+     "camera": "close",
+     "pause": 0.6,
+     "set": {
+      "ink": {
+       "expr": "love"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

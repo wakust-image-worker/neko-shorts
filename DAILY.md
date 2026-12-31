@@ -65,3 +65,4 @@ list_posts は必ず channelIds で猫のチャンネルに絞る。同じ組織
 - 2026-12-29: bath-escape が 20:20 に公開成功。再生数(12/29 12:12 時点): home-alone 2,182(高評価31) / biscuits 1,285(13、コメント2) / worst-seats 1,226(12) / second-dinner 1,217(24、公開16時間)。
 - ネタの候補: 12/31 分は大みそか・新年の話(猫の新年の抱負など。花火の音で怖がらせる話は避ける)。
 - 2026-12-30: 17:30 gravity と 20:25 brought-me-home は公開成功(23:00 vacation は翌日確認)。再生数(12/30 18:10 時点): bath-escape 953(高評価8、公開22時間) / gravity 406(公開40分) / second-dinner 1,247(23)。
+- 2026-12-31: 12/30 23:00 vacation、12/31 17:35 hide-and-seek、20:30 resolutions は公開成功(23:05 year-in-numbers は翌日確認)。再生数(12/31 16:43 時点): brought-me-home 2,451(高評価37、過去最多) / vacation-reviews 1,982(12) / bath-escape 960(10) / gravity 897(5)。ほっこりする物語が強い。

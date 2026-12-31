@@ -1,0 +1,186 @@
+{
+ "slug": "20270101-old-cat-new-kitten-en",
+ "lang": "en",
+ "style": 21,
+ "title": "The old cat didn't want a kitten 🥹 #shorts",
+ "strip": "Grumpy & Tiny",
+ "description": "It took five days. And one thunderstorm. Do your pets have a best friend? 🥹🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#kitten",
+  "#wholesome",
+  "#shorts"
+ ],
+ "bgm": "gentle",
+ "scenes": [
+  {
+   "bg": "living_day",
+   "cats": [
+    {
+     "id": "gus",
+     "coat": "cream",
+     "voice": "cat",
+     "pose": "loaf",
+     "expr": "jito",
+     "x": 700,
+     "scale": 1.0,
+     "flip": true
+    },
+    {
+     "id": "dot",
+     "coat": "chatora",
+     "voice": "cat2",
+     "pose": "sit",
+     "expr": "sparkle",
+     "x": 240,
+     "scale": 0.55
+    }
+   ],
+   "lines": [
+    {
+     "text": "Day one. A *kitten* moved in",
+     "sfx": "mew"
+    },
+    {
+     "who": "gus",
+     "text": "No. *Return it*",
+     "sfx": "meow_low",
+     "camera": "punch",
+     "set": {
+      "gus": {
+       "expr": "angry"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "playroom",
+   "cats": [
+    {
+     "id": "gus",
+     "coat": "cream",
+     "voice": "cat",
+     "pose": "dance",
+     "expr": "jito",
+     "x": 700,
+     "scale": 0.85
+    },
+    {
+     "id": "dot",
+     "coat": "chatora",
+     "voice": "cat2",
+     "pose": "dance",
+     "expr": "happy",
+     "x": 240,
+     "scale": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "text": "Day three. It *copied* everything he did",
+     "sfx": "boing"
+    },
+    {
+     "who": "gus",
+     "text": "Stop that. *Stop that*!",
+     "sfx": "meow",
+     "fx": "angry"
+    }
+   ]
+  },
+  {
+   "bg": "window_rain",
+   "cats": [
+    {
+     "id": "gus",
+     "coat": "cream",
+     "voice": "cat",
+     "pose": "loaf",
+     "expr": "normal",
+     "x": 720,
+     "scale": 1.0,
+     "flip": true
+    },
+    {
+     "id": "dot",
+     "coat": "chatora",
+     "voice": "cat2",
+     "pose": "sit",
+     "expr": "sad",
+     "x": 230,
+     "scale": 0.55,
+     "action": "tremble"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Day five. The *storm* came",
+     "sfx": "wind"
+    },
+    {
+     "who": "gus",
+     "text": "...Fine. *Come here*",
+     "sfx": "chime",
+     "pause": 0.4,
+     "set": {
+      "gus": {
+       "expr": "sleepy"
+      },
+      "dot": {
+       "x": 420,
+       "expr": "happy",
+       "action": "none",
+       "move": 0.9
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "meadow",
+   "air": "petals",
+   "camera": "zoom_in",
+   "cats": [
+    {
+     "id": "gus",
+     "coat": "cream",
+     "voice": "cat",
+     "pose": "loaf",
+     "expr": "happy",
+     "x": 680,
+     "scale": 1.0,
+     "flip": true
+    },
+    {
+     "id": "dot",
+     "coat": "chatora",
+     "voice": "cat2",
+     "pose": "sleep",
+     "expr": "sleep",
+     "x": 290,
+     "scale": 0.6
+    }
+   ],
+   "lines": [
+    {
+     "text": "Today, someone asked whose *kitten* it was",
+     "sfx": "bird"
+    },
+    {
+     "who": "gus",
+     "text": "*Mine*, obviously",
+     "sfx": "purr",
+     "fx": "heart",
+     "pause": 0.5,
+     "set": {
+      "gus": {
+       "expr": "love"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
