@@ -1,0 +1,148 @@
+{
+ "slug": "20270102-five-oclock-en",
+ "lang": "en",
+ "style": 32,
+ "title": "He waited at 5 o'clock every day 🥹 #shorts",
+ "strip": "Milo, 5 PM",
+ "description": "She moved away for college. Nobody told the cat. Who does your cat wait for? 🥹🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#catlovers",
+  "#wholesome",
+  "#shorts"
+ ],
+ "bgm": "gentle",
+ "scenes": [
+  {
+   "bg": "garden",
+   "cats": [
+    {
+     "id": "milo",
+     "coat": "sabatora",
+     "voice": "cat",
+     "pose": "sit",
+     "expr": "happy",
+     "scale": 1.1
+    }
+   ],
+   "lines": [
+    {
+     "text": "Every day at *five*, Milo waited for her",
+     "sfx": "bird"
+    }
+   ]
+  },
+  {
+   "bg": "autumn",
+   "air": "leaves",
+   "cats": [
+    {
+     "id": "milo",
+     "coat": "sabatora",
+     "voice": "cat",
+     "pose": "sit",
+     "expr": "normal",
+     "scale": 1.1
+    }
+   ],
+   "lines": [
+    {
+     "text": "Then she left for *college*",
+     "sfx": "wind"
+    },
+    {
+     "who": "milo",
+     "text": "She's just *late*",
+     "sfx": "mew",
+     "set": {
+      "milo": {
+       "expr": "smile"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "snow",
+   "air": "snow",
+   "cats": [
+    {
+     "id": "milo",
+     "coat": "sabatora",
+     "voice": "cat",
+     "pose": "loaf",
+     "expr": "sad",
+     "scale": 1.15
+    }
+   ],
+   "lines": [
+    {
+     "text": "He waited *anyway*. Every day",
+     "sfx": "wind"
+    },
+    {
+     "who": "milo",
+     "text": "*Very* late",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "bg": "meadow",
+   "scroll": 1300,
+   "camera": "still",
+   "air": "petals",
+   "cats": [
+    {
+     "id": "milo",
+     "coat": "sabatora",
+     "voice": "cat",
+     "pose": "run",
+     "expr": "sparkle",
+     "x": 430,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "text": "Until one day, at *five o'clock*...",
+     "sfx": "patter"
+    },
+    {
+     "who": "milo",
+     "text": "That's *her* footsteps!",
+     "sfx": "meow"
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "camera": "zoom_in",
+   "cats": [
+    {
+     "id": "milo",
+     "coat": "sabatora",
+     "voice": "cat",
+     "pose": "loaf",
+     "expr": "happy",
+     "scale": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "milo",
+     "text": "You're late. *I forgive you*",
+     "sfx": "purr",
+     "fx": "heart",
+     "pause": 0.6,
+     "set": {
+      "milo": {
+       "expr": "love"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

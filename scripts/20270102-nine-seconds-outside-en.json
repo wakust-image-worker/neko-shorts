@@ -1,0 +1,183 @@
+{
+ "slug": "20270102-nine-seconds-outside-en",
+ "lang": "en",
+ "style": 27,
+ "title": "My indoor cat went outside for 9 seconds 🍃 #shorts",
+ "strip": "The Great Outdoors",
+ "description": "Brave. Fearless. Back inside. Would your cat last ten seconds? 🍃🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#indoorcat",
+  "#funnycats",
+  "#shorts"
+ ],
+ "bgm": "chase",
+ "scenes": [
+  {
+   "bg": "hallway",
+   "cats": [
+    {
+     "id": "puff",
+     "coat": "shiro",
+     "voice": "cat",
+     "pose": "pounce",
+     "expr": "sparkle",
+     "scale": 1.02
+    }
+   ],
+   "lines": [
+    {
+     "text": "Puff has lived *indoors* his whole life",
+     "sfx": "creak"
+    },
+    {
+     "text": "Today, the door was *open*",
+     "sfx": "creak"
+    },
+    {
+     "who": "puff",
+     "text": "*Freedom*!",
+     "sfx": "meow",
+     "camera": "shake",
+     "set": {
+      "puff": {
+       "pose": "jump",
+       "roam": "hops",
+       "scale": 0.92
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "forest",
+   "scroll": 1400,
+   "camera": "still",
+   "cats": [
+    {
+     "id": "puff",
+     "coat": "shiro",
+     "voice": "cat",
+     "pose": "run",
+     "expr": "happy",
+     "x": 430,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "puff",
+     "text": "I am *wild*. I am a *tiger*",
+     "sfx": "patter"
+    },
+    {
+     "who": "puff",
+     "text": "The birds *fear* me",
+     "sfx": "bird",
+     "set": {
+      "puff": {
+       "expr": "smug"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "barn",
+   "cats": [
+    {
+     "id": "puff",
+     "coat": "shiro",
+     "voice": "cat",
+     "pose": "stand",
+     "expr": "smug",
+     "scale": 1.0
+    }
+   ],
+   "props": [
+    {
+     "type": "butterfly",
+     "x": 820,
+     "y": 760,
+     "anim": "float"
+    }
+   ],
+   "lines": [
+    {
+     "who": "puff",
+     "text": "Nothing *scares* me",
+     "sfx": "mew"
+    },
+    {
+     "text": "A leaf *touched him*",
+     "sfx": "crash",
+     "camera": "shake",
+     "fx": "exclaim",
+     "set": {
+      "puff": {
+       "pose": "jump",
+       "expr": "surprised",
+       "action": "tremble",
+       "scale": 0.95
+      }
+     }
+    }
+   ],
+   "air": "leaves"
+  },
+  {
+   "bg": "hallway",
+   "scroll": 1600,
+   "camera": "still",
+   "air": "speed",
+   "cats": [
+    {
+     "id": "puff",
+     "coat": "shiro",
+     "voice": "cat",
+     "pose": "run",
+     "expr": "surprised",
+     "x": 430,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "who": "puff",
+     "text": "Nope, nope, *nope*!",
+     "sfx": [
+      "whoosh",
+      "patter"
+     ]
+    }
+   ]
+  },
+  {
+   "bg": "laundry",
+   "cats": [
+    {
+     "id": "puff",
+     "coat": "shiro",
+     "voice": "cat",
+     "pose": "hide",
+     "expr": "jito",
+     "scale": 1.12
+    }
+   ],
+   "lines": [
+    {
+     "text": "Total time outside. *Nine seconds*",
+     "sfx": "dun"
+    },
+    {
+     "who": "puff",
+     "text": "The outside is *broken*",
+     "sfx": "meow_low",
+     "fx": "sweat",
+     "pause": 0.4
+    }
+   ]
+  }
+ ]
+}

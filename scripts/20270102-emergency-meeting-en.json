@@ -1,0 +1,203 @@
+{
+ "slug": "20270102-emergency-meeting-en",
+ "lang": "en",
+ "style": 25,
+ "title": "Emergency meeting: the human bought diet food 🚨 #shorts",
+ "strip": "Cat Board Meeting",
+ "description": "All cats in favor of snacks, say meow. How would your cat vote? 🚨🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#catlovers",
+  "#funnycats",
+  "#shorts"
+ ],
+ "bgm": "mystery",
+ "scenes": [
+  {
+   "bg": "office",
+   "cats": [
+    {
+     "id": "bean",
+     "coat": "siamese",
+     "voice": "cat",
+     "pose": "stand",
+     "expr": "angry",
+     "x": 300,
+     "scale": 0.85
+    },
+    {
+     "id": "tux",
+     "coat": "hachiware",
+     "voice": "cat2",
+     "pose": "sit",
+     "expr": "normal",
+     "x": 790,
+     "scale": 0.85,
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "bean",
+     "text": "Emergency meeting. She bought *diet food*",
+     "sfx": "dun",
+     "camera": "punch"
+    },
+    {
+     "who": "tux",
+     "text": "We're *doomed*",
+     "sfx": "meow",
+     "fx": "sweat",
+     "set": {
+      "tux": {
+       "expr": "surprised"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "underbed",
+   "cats": [
+    {
+     "id": "bean",
+     "coat": "siamese",
+     "voice": "cat",
+     "pose": "loaf",
+     "expr": "smug",
+     "x": 300,
+     "scale": 0.85
+    },
+    {
+     "id": "tux",
+     "coat": "hachiware",
+     "voice": "cat2",
+     "pose": "loaf",
+     "expr": "jito",
+     "x": 790,
+     "scale": 0.85,
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "bean",
+     "text": "Plan A. We look *hungry*",
+     "sfx": "pop"
+    },
+    {
+     "who": "tux",
+     "text": "You ate *ten minutes ago*",
+     "sfx": "mew"
+    },
+    {
+     "who": "bean",
+     "text": "She doesn't *know* that",
+     "sfx": "mew",
+     "set": {
+      "bean": {
+       "expr": "jito"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "cats": [
+    {
+     "id": "bean",
+     "coat": "siamese",
+     "voice": "cat",
+     "pose": "belly",
+     "expr": "sad",
+     "x": 330,
+     "scale": 0.72
+    },
+    {
+     "id": "tux",
+     "coat": "hachiware",
+     "voice": "cat2",
+     "pose": "sit",
+     "expr": "jito",
+     "x": 830,
+     "scale": 0.8,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "type": "empty_bowl",
+     "x": 600,
+     "y": 1590
+    }
+   ],
+   "lines": [
+    {
+     "who": "bean",
+     "text": "Goodbye, *cruel world*",
+     "sfx": "thud",
+     "camera": "shake"
+    },
+    {
+     "text": "She opened *the good can*",
+     "sfx": "chime",
+     "set": {
+      "bean": {
+       "pose": "sit",
+       "expr": "sparkle",
+       "scale": 0.85
+      },
+      "tux": {
+       "expr": "surprised"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "rooftop",
+   "cats": [
+    {
+     "id": "bean",
+     "coat": "siamese",
+     "voice": "cat",
+     "pose": "dance",
+     "expr": "happy",
+     "x": 300,
+     "scale": 0.85
+    },
+    {
+     "id": "tux",
+     "coat": "hachiware",
+     "voice": "cat2",
+     "pose": "dance",
+     "expr": "sparkle",
+     "x": 790,
+     "scale": 0.85,
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "tux",
+     "text": "You're a *genius*",
+     "sfx": "mew",
+     "fx": "confetti"
+    },
+    {
+     "who": "bean",
+     "text": "Same time *tomorrow*",
+     "sfx": "meow",
+     "camera": "punch",
+     "set": {
+      "bean": {
+       "expr": "smug"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

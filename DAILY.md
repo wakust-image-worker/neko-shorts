@@ -66,3 +66,4 @@ list_posts は必ず channelIds で猫のチャンネルに絞る。同じ組織
 - ネタの候補: 12/31 分は大みそか・新年の話(猫の新年の抱負など。花火の音で怖がらせる話は避ける)。
 - 2026-12-30: 17:30 gravity と 20:25 brought-me-home は公開成功(23:00 vacation は翌日確認)。再生数(12/30 18:10 時点): bath-escape 953(高評価8、公開22時間) / gravity 406(公開40分) / second-dinner 1,247(23)。
 - 2026-12-31: 12/30 23:00 vacation、12/31 17:35 hide-and-seek、20:30 resolutions は公開成功(23:05 year-in-numbers は翌日確認)。再生数(12/31 16:43 時点): brought-me-home 2,451(高評価37、過去最多) / vacation-reviews 1,982(12) / bath-escape 960(10) / gravity 897(5)。ほっこりする物語が強い。
+- 2027-01-01: 12/31 23:05 year-in-numbers、1/1 17:40 detective、20:35 old-cat は公開成功(23:10 havent-met-yet は翌日確認)。再生数(1/1 00:27 時点): brought-me-home 2,478(39) / vacation 2,014(13) / hide-and-seek 1,306(14、公開7時間) / resolutions 890(16、公開4時間) / year-in-numbers 337(公開17分)。
