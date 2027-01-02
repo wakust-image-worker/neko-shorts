@@ -1,0 +1,189 @@
+{
+ "slug": "20270103-steal-the-moon-en",
+ "lang": "en",
+ "style": 36,
+ "title": "Two cats try to steal the moon 🌙 #shorts",
+ "strip": "The Moon Heist",
+ "description": "It's round. It glows. It must be a toy. What would your cat steal? 🌙🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#blackcat",
+  "#funnycats",
+  "#shorts"
+ ],
+ "bgm": "mystery",
+ "scenes": [
+  {
+   "bg": "rooftop",
+   "cats": [
+    {
+     "id": "biscuit",
+     "coat": "chatora",
+     "voice": "cat",
+     "pose": "sit",
+     "expr": "sparkle",
+     "x": 300,
+     "scale": 0.88
+    },
+    {
+     "id": "jet",
+     "coat": "kuro",
+     "voice": "cat2",
+     "pose": "sit",
+     "expr": "jito",
+     "x": 790,
+     "scale": 0.88,
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "biscuit",
+     "text": "See that *giant ball*? I want it",
+     "sfx": "chime",
+     "camera": "punch"
+    },
+    {
+     "who": "jet",
+     "text": "That's *the moon*",
+     "sfx": "mew"
+    }
+   ]
+  },
+  {
+   "bg": "attic",
+   "cats": [
+    {
+     "id": "biscuit",
+     "coat": "chatora",
+     "voice": "cat",
+     "pose": "box",
+     "expr": "smug",
+     "x": 280,
+     "scale": 0.85
+    },
+    {
+     "id": "jet",
+     "coat": "kuro",
+     "voice": "cat2",
+     "pose": "stand",
+     "expr": "surprised",
+     "x": 730,
+     "scale": 0.82,
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "biscuit",
+     "text": "Get in the *rocket*",
+     "sfx": "pop"
+    },
+    {
+     "who": "jet",
+     "text": "That's *a box*",
+     "sfx": "mew",
+     "fx": "question"
+    }
+   ]
+  },
+  {
+   "bg": "space",
+   "cats": [
+    {
+     "id": "biscuit",
+     "coat": "chatora",
+     "voice": "cat",
+     "pose": "jump",
+     "expr": "happy",
+     "x": 320,
+     "y": 1150,
+     "scale": 0.78,
+     "action": "float"
+    },
+    {
+     "id": "jet",
+     "coat": "kuro",
+     "voice": "cat2",
+     "pose": "jump",
+     "expr": "surprised",
+     "x": 780,
+     "y": 1420,
+     "scale": 0.78,
+     "action": "float"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Somehow, *it worked*",
+     "sfx": "whoosh",
+     "fx": "sparkle"
+    },
+    {
+     "who": "jet",
+     "text": "How is this *working*?",
+     "sfx": "meow",
+     "camera": "shake"
+    }
+   ]
+  },
+  {
+   "bg": "alley",
+   "cats": [
+    {
+     "id": "biscuit",
+     "coat": "chatora",
+     "voice": "cat",
+     "pose": "sit",
+     "expr": "sad",
+     "x": 300,
+     "scale": 0.88
+    },
+    {
+     "id": "jet",
+     "coat": "kuro",
+     "voice": "cat2",
+     "pose": "sit",
+     "expr": "smug",
+     "x": 790,
+     "scale": 0.88,
+     "flip": true
+    }
+   ],
+   "props": [
+    {
+     "type": "ball",
+     "x": 545,
+     "y": 1590,
+     "scale": 0.9,
+     "at_line": 2,
+     "anim": "roll"
+    }
+   ],
+   "lines": [
+    {
+     "text": "They came home with *nothing*",
+     "sfx": "wind"
+    },
+    {
+     "who": "biscuit",
+     "text": "It didn't *fit* in the box",
+     "sfx": "thud"
+    },
+    {
+     "who": "jet",
+     "text": "Here. I got you a *small one*",
+     "sfx": "chime",
+     "fx": "heart",
+     "pause": 0.5,
+     "set": {
+      "biscuit": {
+       "expr": "love"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

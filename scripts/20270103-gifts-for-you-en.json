@@ -1,0 +1,177 @@
+{
+ "slug": "20270103-gifts-for-you-en",
+ "lang": "en",
+ "style": 34,
+ "title": "You were sad, so I brought you gifts 🎁 #shorts",
+ "strip": "Gifts From Olive",
+ "description": "Cats don't always know what's wrong. They show up anyway. What has your cat brought you? 🎁🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#catlovers",
+  "#wholesome",
+  "#shorts"
+ ],
+ "bgm": "gentle",
+ "scenes": [
+  {
+   "bg": "window_rain",
+   "cats": [
+    {
+     "id": "olive",
+     "coat": "kijitora",
+     "voice": "cat2",
+     "pose": "sit",
+     "expr": "sad",
+     "scale": 1.12
+    }
+   ],
+   "lines": [
+    {
+     "who": "olive",
+     "text": "You were *sad* today. So I got to work",
+     "sfx": "chime"
+    }
+   ]
+  },
+  {
+   "bg": "camp",
+   "air": "fireflies",
+   "cats": [
+    {
+     "id": "olive",
+     "coat": "kijitora",
+     "voice": "cat2",
+     "pose": "jump",
+     "expr": "sparkle",
+     "roam": "hops",
+     "x": 430,
+     "scale": 0.92
+    }
+   ],
+   "props": [
+    {
+     "type": "butterfly",
+     "x": 840,
+     "y": 800,
+     "anim": "float"
+    }
+   ],
+   "lines": [
+    {
+     "who": "olive",
+     "text": "First, I hunted a *butterfly* for you",
+     "sfx": "boing"
+    },
+    {
+     "who": "olive",
+     "text": "It had *other plans*",
+     "sfx": "wind",
+     "set": {
+      "olive": {
+       "pose": "sit",
+       "roam": "none",
+       "expr": "jito",
+       "scale": 1.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "cats": [
+    {
+     "id": "olive",
+     "coat": "kijitora",
+     "voice": "cat2",
+     "pose": "stand",
+     "expr": "smug",
+     "x": 360,
+     "scale": 0.98
+    }
+   ],
+   "props": [
+    {
+     "type": "fish",
+     "x": 810,
+     "y": 1400,
+     "scale": 1.15,
+     "anim": "drop"
+    }
+   ],
+   "lines": [
+    {
+     "who": "olive",
+     "text": "Then I brought you *a fish*",
+     "sfx": "pop"
+    },
+    {
+     "who": "olive",
+     "text": "You *screamed*. With joy, I think",
+     "sfx": "meow",
+     "camera": "shake",
+     "set": {
+      "olive": {
+       "expr": "happy"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "sunroom",
+   "cats": [
+    {
+     "id": "olive",
+     "coat": "kijitora",
+     "voice": "cat2",
+     "pose": "sit",
+     "expr": "normal",
+     "scale": 1.12
+    }
+   ],
+   "lines": [
+    {
+     "who": "olive",
+     "text": "Nothing *worked*",
+     "sfx": "mew",
+     "pause": 0.3,
+     "set": {
+      "olive": {
+       "expr": "sad"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "camera": "zoom_in",
+   "cats": [
+    {
+     "id": "olive",
+     "coat": "kijitora",
+     "voice": "cat2",
+     "pose": "loaf",
+     "expr": "sleepy",
+     "scale": 1.2
+    }
+   ],
+   "lines": [
+    {
+     "who": "olive",
+     "text": "So I just brought you *me*",
+     "sfx": "purr",
+     "fx": "heart",
+     "pause": 0.6,
+     "set": {
+      "olive": {
+       "expr": "love"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

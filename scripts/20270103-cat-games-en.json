@@ -1,0 +1,159 @@
+{
+ "slug": "20270103-cat-games-en",
+ "lang": "en",
+ "style": 39,
+ "title": "If cats had their own games 🏅 #shorts",
+ "strip": "The Cat Games",
+ "description": "Undefeated in every event he made up. What would your cat win gold in? 🏅🐾",
+ "hashtags": [
+  "#cat",
+  "#cats",
+  "#catlovers",
+  "#funnycats",
+  "#shorts"
+ ],
+ "bgm": "chase",
+ "scenes": [
+  {
+   "bg": "hallway",
+   "scroll": 1700,
+   "camera": "still",
+   "air": "speed",
+   "cats": [
+    {
+     "id": "tank",
+     "coat": "gray",
+     "voice": "cat",
+     "pose": "run",
+     "expr": "angry",
+     "x": 430,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "text": "Event one. The *3 AM sprint*",
+     "yomi": "Event one. The three A M sprint.",
+     "sfx": [
+      "whoosh",
+      "patter"
+     ]
+    },
+    {
+     "who": "tank",
+     "text": "A new *world record*!",
+     "sfx": "meow",
+     "set": {
+      "tank": {
+       "expr": "sparkle"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "playroom",
+   "cats": [
+    {
+     "id": "tank",
+     "coat": "gray",
+     "voice": "cat",
+     "pose": "climb",
+     "expr": "surprised",
+     "y": 700,
+     "scale": 0.95
+    }
+   ],
+   "lines": [
+    {
+     "text": "Event two. *Wall climbing*",
+     "sfx": "creak"
+    },
+    {
+     "who": "tank",
+     "text": "How do I get *down*?",
+     "sfx": "mew",
+     "fx": "sweat"
+    }
+   ]
+  },
+  {
+   "bg": "bathroom",
+   "cats": [
+    {
+     "id": "tank",
+     "coat": "gray",
+     "voice": "cat",
+     "pose": "stand",
+     "expr": "jito",
+     "x": 620,
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "text": "Event three. *Swimming*",
+     "sfx": "splash"
+    },
+    {
+     "who": "tank",
+     "text": "*No*",
+     "sfx": "dun",
+     "camera": "close",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "bg": "library",
+   "cats": [
+    {
+     "id": "tank",
+     "coat": "gray",
+     "voice": "cat",
+     "pose": "sleep",
+     "expr": "sleep",
+     "scale": 1.12
+    }
+   ],
+   "lines": [
+    {
+     "text": "And the final. The *sixteen hour nap*",
+     "sfx": "drumroll",
+     "fx": "zzz"
+    }
+   ]
+  },
+  {
+   "bg": "pop_yellow",
+   "cats": [
+    {
+     "id": "tank",
+     "coat": "gray",
+     "voice": "cat",
+     "pose": "dance",
+     "expr": "happy",
+     "scale": 1.0
+    }
+   ],
+   "lines": [
+    {
+     "text": "*Gold medal*. Again",
+     "sfx": "chime",
+     "fx": "confetti"
+    },
+    {
+     "who": "tank",
+     "text": "I *trained* my whole life",
+     "sfx": "meow",
+     "camera": "punch",
+     "set": {
+      "tank": {
+       "expr": "smug"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
